@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "standalone:assets": "mkdir -p .next/standalone/.next && cp -R .next/static .next/standalone/.next/ && (test -d public && cp -R public .next/standalone/ || true)"
   },
   "dependencies": {
     "@t3-oss/env-nextjs": "^0.13.11",
