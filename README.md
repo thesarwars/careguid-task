@@ -19,12 +19,33 @@ Upload invoices, receipts, scanned PDFs, photos, Excel and CSV files, and the sy
 | AI | | Anthropic `claude-sonnet-5-5` for extraction, Google `gemini-embedding-001` for semantic search |
 | Evaluation | [`eval/`](eval) | Synthetic labeled dataset with ground-truth JSON, and a scorer that runs against the live API |
 
-Documentation:
-[architecture](docs/architecture.md) ·
-[database schema](docs/database-schema.md) ·
-[evaluation report](docs/eval-report.md) ·
-[AI usage and prompts](docs/ai-disclosure.md) ·
-API reference at `http://localhost:8000/api/docs/` (Swagger, generated with drf-spectacular)
+**Live demo:** https://cg-test.thesarwar.me (sign in as `demo` / `demo12345`) ·
+**API docs:** https://cg-test.api.thesarwar.me (Swagger, generated with drf-spectacular)
+
+| Document | What it covers |
+|---|---|
+| [App walkthrough by task](docs/walkthrough.md) | Screenshots of the working app, grouped by assignment task |
+| [Manual testing guide](docs/testing-guide.md) | Step-by-step checks of every feature, using the files in `eval/dataset` |
+| [Architecture](docs/architecture.md) | Component and pipeline diagrams, reliability choices, search, validation rules |
+| [Database schema](docs/database-schema.md) | ER diagram, indexes and design notes |
+| [Test results](docs/test-results.md) | 135 automated tests, 93% coverage |
+| [Evaluation report](docs/eval-report.md) | Measured accuracy, speed and success/failure rates on a labeled dataset |
+| [Deployment](docs/deployment.md) | Production setup: Docker Compose backend, pm2 frontend, nginx and certbot |
+| [AI usage and prompts](docs/ai-disclosure.md) | AI-assisted development and the prompts the system sends |
+
+## Deliverables
+
+| # | Deliverable | Where |
+|---|---|---|
+| 1 | Git repository with the source code | this repository (`api/`, `web/`, `eval/`) |
+| 2 | README and setup instructions | this file: [Docker](#quick-start-with-docker-whole-stack), [local](#local-development), [deployment](docs/deployment.md) |
+| 3 | Architecture diagram and database schema | [architecture.md](docs/architecture.md), [database-schema.md](docs/database-schema.md) |
+| 4 | Working backend API and frontend | [live demo](https://cg-test.thesarwar.me), [API](https://cg-test.api.thesarwar.me), [walkthrough](docs/walkthrough.md) |
+| 5 | PDF, image, Excel and CSV processing pipelines | `api/documentsio` (parsing and OCR), `api/extractionio` (AI extraction), `api/validationio` (validation) |
+| 6 | Automated tests and test results | `api/tests/`, [test-results.md](docs/test-results.md) |
+| 7 | Evaluation report with measured metrics | [eval-report.md](docs/eval-report.md), `eval/` |
+| 8 | Recorded walkthrough of the working application | recorded separately by the author |
+| 9 | AI prompts and disclosure of AI-assisted development | [ai-disclosure.md](docs/ai-disclosure.md) |
 
 ---
 
@@ -87,7 +108,7 @@ npm run dev                                # http://localhost:3000
 ## Tests and quality checks
 
 ```bash
-cd api && pytest                 # 130+ tests; the OCR tests are skipped when tesseract is missing
+cd api && pytest                 # 135 tests; the OCR tests are skipped when tesseract is missing
 cd api && ruff check . ../eval
 cd web && npx tsc --noEmit && npm run lint && npm run build
 ```
@@ -112,6 +133,21 @@ The runner uploads every file through the REST API and waits for the Celery pipe
 scores field accuracy, invoice detection, line items, invented values, validation flags,
 success and failure rates, and processing time. Results go to
 [`docs/eval-report.md`](docs/eval-report.md) and `eval/results/latest.json`.
+
+Latest run, against the production deployment with Claude and OCR enabled:
+
+| Metric | Result |
+|---|---|
+| Valid files processed successfully | 100% (0% failure) |
+| Corrupted files rejected or failed cleanly | 100% |
+| Invoices detected | 100% recall, 100% precision |
+| Header fields correct | 97.7% (100% on digital PDFs and spreadsheets); line items 96.1% |
+| Values invented for fields absent from the document | 0 |
+| Planted errors flagged for review | 100% |
+| Processing time per document | 6.2 s median, 13.8 s p95 (spreadsheets about 2–5 s) |
+
+Every OCR mistake was either a field left empty instead of guessed, or a misread that validation
+sent to review. The one exception was a missing subtotal, which is an info-level issue.
 
 ## Features at a glance
 

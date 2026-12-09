@@ -102,6 +102,7 @@ sequenceDiagram
 |---|---|
 | Large files | Uploads stream to disk; PDFs over 25 pages are split into parallel chunk tasks, and pages are bulk-inserted 25 at a time. |
 | Scanned pages and poor image quality | OCR runs per page only when the text layer is empty or the page is mostly image. OpenCV converts to grayscale, upscales, denoises, deskews and applies CLAHE. When confidence is still low, a second, harder pass uses non-local-means denoising and an adaptive threshold. Mean OCR confidence is stored and shown to reviewers. |
+| CPU contention between OCR jobs | Each Tesseract process is limited to one OpenMP thread (`OMP_THREAD_LIMIT=1`), and parallelism comes from the Celery worker processes. Four concurrent pages went from 402 s to 2.8 s on a 4-core server. |
 | Corrupted, encrypted or empty files | Bad files are rejected at upload by magic-byte sniffing and an extension/content check. A file that fails while parsing is marked `failed` with a readable reason. Nothing crashes the worker. |
 | LLM outages and rate limits | The SDK uses typed errors. Rate limits, overload and timeouts are retried with exponential backoff (`acks_late`, max 3). Server-side model fallback is enabled. A refusal or `max_tokens` stop becomes a clear extraction error. |
 | No LLM key | A rule-based extractor takes over. Its confidence is capped at 0.5, so every record it produces goes to review. |
