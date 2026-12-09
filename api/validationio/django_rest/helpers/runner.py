@@ -76,3 +76,14 @@ def validate_document(document: Document) -> DocumentStatus:
     _store(document, None, doc_issues)
     needs_review |= any(i.severity in REVIEW_SEVERITIES for i in doc_issues)
     return DocumentStatus.NEEDS_REVIEW if needs_review else DocumentStatus.COMPLETED
+
+
+def refresh_document_status(document: Document) -> DocumentStatus:
+    """Status after a reviewer acted (approve/reject/resolve) without re-running the rules."""
+    pending = document.invoices.filter(review_status=ReviewStatus.NEEDS_REVIEW).exists()
+    doc_level = document.validation_issues.filter(
+        invoice__isnull=True, is_resolved=False, severity__in=list(REVIEW_SEVERITIES)
+    ).exists()
+    status = DocumentStatus.NEEDS_REVIEW if pending or doc_level else DocumentStatus.COMPLETED
+    Document.objects.filter(pk=document.pk).update(status=status)
+    return status
