@@ -155,3 +155,12 @@ def test_preamble_rows_with_blank_cells_are_json_safe():
     assert table["preamble"] == [["AP export"]]
     assert table["columns"] == ["Invoice No", "Vendor", "Total"]
     json.dumps(table, allow_nan=False)  # raises if NaN leaked through
+
+
+def test_tesseract_is_single_threaded_per_worker():
+    """Concurrent OCR workers must not oversubscribe the CPU with OpenMP threads."""
+    import os
+
+    from documentsio.django_rest.helpers import ocr  # noqa: F401  (import sets the limit)
+
+    assert os.environ.get("OMP_THREAD_LIMIT") == "1"

@@ -1,6 +1,7 @@
 """Tesseract OCR with confidence scores and a stronger second pass for low-quality inputs."""
 
 import logging
+import os
 import shutil
 from dataclasses import dataclass
 
@@ -12,6 +13,11 @@ from .errors import OCRUnavailableError
 from .image_preprocess import preprocess
 
 logger = logging.getLogger(__name__)
+
+# Parallelism comes from Celery worker processes. Tesseract's OpenMP would otherwise start one
+# thread per core in every process; 4 workers on 4 cores then thrash (measured: 402 s vs 2.8 s
+# for 4 concurrent pages). The tesseract subprocess inherits this environment variable.
+os.environ.setdefault("OMP_THREAD_LIMIT", "1")
 
 LOW_CONFIDENCE = 60.0
 TESSERACT_CONFIG = "--oem 1 --psm 3 -c preserve_interword_spaces=1"
