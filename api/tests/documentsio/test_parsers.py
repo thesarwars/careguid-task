@@ -139,3 +139,19 @@ def test_csv_utf8_bom(tmp_path):
 def test_csv_header_only_is_empty(tmp_path):
     with pytest.raises(EmptyDocumentError):
         list(parse_csv(write(tmp_path, "h.csv", b"a,b,c\n")))
+
+
+def test_preamble_rows_with_blank_cells_are_json_safe():
+    import json
+
+    import pandas as pd
+
+    from documentsio.django_rest.helpers.spreadsheet_parser import frame_to_table
+
+    frame = pd.DataFrame(
+        [["AP export", None, None], [None, None, None], ["Invoice No", "Vendor", "Total"], ["INV-1", "Acme", 10.5]]
+    )
+    table = frame_to_table(frame)
+    assert table["preamble"] == [["AP export"]]
+    assert table["columns"] == ["Invoice No", "Vendor", "Total"]
+    json.dumps(table, allow_nan=False)  # raises if NaN leaked through

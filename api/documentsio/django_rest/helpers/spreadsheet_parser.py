@@ -83,7 +83,11 @@ def frame_to_table(frame: pd.DataFrame) -> dict[str, Any]:
         columns = [f"column_{i + 1}" for i in range(frame.shape[1])]
         body = frame
     else:
-        preamble = [[v for v in row if v is not None] for row in frame.iloc[:header_idx].values.tolist()]
+        # title rows above the header; NaN must not reach the JSON column (Postgres rejects it)
+        preamble = [
+            [c for c in (to_json_value(v) for v in row) if c not in (None, "")]
+            for row in frame.iloc[:header_idx].values.tolist()
+        ]
         columns = _unique_columns(frame.iloc[header_idx].tolist())
         body = frame.iloc[header_idx + 1 :]
     rows = [[to_json_value(v) for v in row] for row in body.values.tolist()]
