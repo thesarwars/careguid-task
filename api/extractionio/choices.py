@@ -12,6 +12,7 @@ class ReviewStatus(models.TextChoices):
 class ExtractionMethod(models.TextChoices):
     LLM = "llm", "LLM"
     COLUMN_MAPPING = "column_mapping", "Spreadsheet column mapping"
+    RULES = "rules", "Rule-based fallback"
     MANUAL = "manual", "Manual entry"
 
 

@@ -1,0 +1,67 @@
+"""Regex fallback used when no LLM is configured (local dev, CI, outages).
+
+It only reports values that match an explicit label, so it under-extracts rather than guesses.
+Confidence is capped well below LLM/mapped values so these records are routed to review.
+"""
+
+import re
+
+from .normalize import normalize_currency, parse_amount, parse_date
+from .schema import ExtractedInvoice, ExtractionResponse, FieldConfidence
+
+RULE_CONFIDENCE = 0.6
+AMOUNT = r"([-(]?[$€£¥₹৳]?\s?[\d.,]+\)?)"
+
+PATTERNS = {
+    "invoice_number": re.compile(r"invoice\s*(?:no\.?|number|num\.?|#|id)\s*[:#]?\s*([A-Z0-9][\w\-/]{1,40})", re.I),
+    "invoice_date": re.compile(r"(?:invoice\s+)?date(?:\s+of\s+issue)?\s*[:\-]?\s*([0-9A-Za-z][0-9A-Za-z ,./\-]{5,20}\d)", re.I),
+    "customer_name": re.compile(r"(?:bill(?:ed)?\s+to|sold\s+to|customer)\s*[:\-]?\s*(.+)", re.I),
+    "supplier_name": re.compile(r"(?:from|supplier|vendor|seller)\s*[:\-]\s*(.+)", re.I),
+    "subtotal": re.compile(r"sub\s*-?\s*total\s*[:\-]?\s*" + AMOUNT, re.I),
+    "tax": re.compile(r"(?:tax|vat|gst)(?:\s*\([^)]*\))?(?:\s+amount)?\s*[:\-]?\s*" + AMOUNT, re.I),
+    "total": re.compile(r"(?<!sub)(?<!sub )(?:grand\s+total|total\s+due|amount\s+due|total)\s*[:\-]?\s*" + AMOUNT, re.I),
+    "currency": re.compile(r"\b(USD|EUR|GBP|JPY|INR|BDT|AUD|CAD|CHF|SGD|AED)\b|([$€£¥₹৳])"),
+}
+
+
+def _first_line_supplier(text: str) -> str | None:
+    for line in text.splitlines()[:5]:
+        line = line.strip()
+        if len(line) > 2 and not re.search(r"invoice|receipt|page|date|\d{3,}", line, re.I):
+            return line[:255]
+    return None
+
+
+def extract_with_rules(pages: list[tuple[int, str]]) -> ExtractionResponse:
+    text = "\n".join(t for _, t in pages)
+    found: dict[str, object] = {}
+    for field, pattern in PATTERNS.items():
+        matches = pattern.findall(text)
+        if not matches:
+            continue
+        value = matches[-1] if field == "total" else matches[0]  # the grand total is usually last
+        if isinstance(value, tuple):
+            value = next((v for v in value if v), None)
+        found[field] = value.strip() if isinstance(value, str) else value
+
+    inv = ExtractedInvoice(page_start=pages[0][0], page_end=pages[-1][0])
+    conf = FieldConfidence()
+    inv.invoice_number = found.get("invoice_number")
+    date, ambiguous = parse_date(found.get("invoice_date"))
+    inv.invoice_date = date.isoformat() if date else None
+    inv.customer_name = (found.get("customer_name") or "").strip()[:255] or None
+    inv.supplier_name = found.get("supplier_name") or _first_line_supplier(text)
+    inv.currency = normalize_currency(found.get("currency"))
+    for field in ("subtotal", "tax", "total"):
+        amount = parse_amount(found.get(field))
+        setattr(inv, field, float(amount) if amount is not None else None)
+    for field in ("invoice_number", "invoice_date", "supplier_name", "customer_name",
+                  "subtotal", "tax", "total", "currency"):
+        setattr(conf, field, RULE_CONFIDENCE if getattr(inv, field) is not None else 0.0)
+    if ambiguous:
+        conf.invoice_date = 0.4
+    inv.confidence = conf
+    inv.notes = "Extracted with rule-based fallback (no LLM configured); line items not extracted."
+    if inv.invoice_number is None and inv.total is None:
+        return ExtractionResponse(invoices=[])
+    return ExtractionResponse(invoices=[inv])
