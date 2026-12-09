@@ -4,7 +4,10 @@ from pgvector.django import CosineDistance
 
 from .embeddings import embed_query
 
-MIN_SIMILARITY = 0.35
+# Gemini similarities for unrelated business text sit around 0.45-0.55, so a fixed floor alone is
+# not selective: keep hits above the floor AND close to the best match.
+MIN_SIMILARITY = 0.45
+RELATIVE_WINDOW = 0.08
 
 
 def semantic_invoices(qs, text: str, limit: int):
@@ -14,12 +17,14 @@ def semantic_invoices(qs, text: str, limit: int):
         .annotate(distance=CosineDistance("embedding", vector))
         .order_by("distance")[:limit]
     )
-    hits = []
+    scored = []
     for inv in results:
         inv.score = round(1 - float(inv.distance), 4)
-        if inv.score >= MIN_SIMILARITY:
-            hits.append(inv)
-    return hits
+        scored.append(inv)
+    if not scored:
+        return []
+    cutoff = max(MIN_SIMILARITY, scored[0].score - RELATIVE_WINDOW)
+    return [inv for inv in scored if inv.score >= cutoff]
 
 
 def reciprocal_rank_fusion(*ranked_lists, k: int = 60, limit: int = 20):
