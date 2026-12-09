@@ -20,7 +20,6 @@ Pillow>=11.2
 pandas>=2.2
 openpyxl>=3.1
 xlrd>=2.0
-filetype>=1.2
 charset-normalizer>=3.4
 
 # AI
