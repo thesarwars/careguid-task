@@ -1,3 +1,26 @@
+# Infrastructure only (run api/worker/web on the host):  docker compose up -d
+# Whole stack in containers:                             docker compose --profile app up --build
+#   -> web http://localhost:3000 (demo / demo12345), API http://localhost:8000/api/docs/
+# API keys (ANTHROPIC_API_KEY, GEMINI_API_KEY) come from api/.env; everything else is set here.
+
+x-api-env: &api-env
+  DJANGO_SETTINGS_MODULE: master.settings.prod
+  DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-compose-local-only-change-me}
+  DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,api
+  DJANGO_SECURE_COOKIES: "false" # plain HTTP inside compose; terminate TLS in front in production
+  DATABASE_URL: postgres://careguide:careguide@postgres:5432/careguide
+  REDIS_URL: redis://redis:6379/0
+  CORS_ALLOWED_ORIGINS: http://localhost:3000
+  MEDIA_ROOT: /app/media
+
+x-api-image: &api-image
+  image: careguide-api
+  env_file:
+    - path: ./api/.env
+      required: false
+  volumes:
+    - media:/app/media
+
 services:
   postgres:
     image: pgvector/pgvector:pg17
@@ -23,5 +46,42 @@ services:
       interval: 5s
       retries: 10
 
+  api:
+    <<: *api-image
+    build: ./api # the worker reuses this image
+    profiles: ["app"]
+    environment: *api-env
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             python manage.py create_demo_user &&
+             exec gunicorn master.wsgi:application --bind 0.0.0.0:8000 --workers 3 --timeout 120"
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  worker:
+    <<: *api-image
+    pull_policy: never # built by the api service
+    profiles: ["app"]
+    environment: *api-env
+    command: celery -A master worker -Q default,processing,ai --concurrency 4 --loglevel INFO
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  web:
+    profiles: ["app"]
+    build: ./web
+    environment:
+      API_URL: http://api:8000
+      SESSION_COOKIE_SECURE: "false"
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
 volumes:
   pgdata:
+  media:
