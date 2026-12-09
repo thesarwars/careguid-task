@@ -1,3 +1,1 @@
-from django.db import models
-
-# Create your models here.
+"""accountsio uses django.contrib.auth.User; no custom models."""

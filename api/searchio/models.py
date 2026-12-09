@@ -1,3 +1,1 @@
-from django.db import models
-
-# Create your models here.
+"""searchio reads from extractionio/documentsio; it owns no tables."""
