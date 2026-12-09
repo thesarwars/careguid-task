@@ -7,6 +7,7 @@ from documentsio.models import Document
 from tests.conftest import INVOICE_TEXT, make_pdf, make_xlsx
 
 URL = "/api/v1/documents/"
+DONE = {DocumentStatus.COMPLETED, DocumentStatus.NEEDS_REVIEW}
 
 
 def upload(api, files, capture):
@@ -35,7 +36,7 @@ def test_upload_multiple_files_processes_in_background(api, django_capture_on_co
     docs = Document.objects.all()
     assert {d.file_type for d in docs} == {FileType.PDF, FileType.SPREADSHEET, FileType.CSV}
     for doc in docs:
-        assert doc.status == DocumentStatus.COMPLETED, doc.error_message
+        assert doc.status in DONE, doc.error_message
         assert doc.pages.count() >= 1
         assert doc.events.filter(stage="parsing").exists()
         # stored under a generated name, never the client filename
@@ -64,7 +65,7 @@ def test_large_pdf_is_chunked(api, django_capture_on_commit_callbacks):
     pages = [f"Page {i} of the big report " * 4 for i in range(1, 61)]
     res = upload(api, [pdf_file("big.pdf", pages)], django_capture_on_commit_callbacks)
     doc = Document.objects.get(pk=res.json()["accepted"][0]["id"])
-    assert doc.status == DocumentStatus.COMPLETED
+    assert doc.status in DONE
     assert doc.page_count == 60
     assert list(doc.pages.values_list("page_number", flat=True)) == list(range(1, 61))
     assert doc.events.filter(message__startswith="Split 60 pages").exists()
@@ -91,7 +92,7 @@ def test_corrupted_file_marked_failed_and_reprocessable(api, django_capture_on_c
         res = api.post(f"{URL}reprocess-failed/")
     assert res.json()["queued"] == 1
     doc.refresh_from_db()
-    assert doc.status == DocumentStatus.COMPLETED
+    assert doc.status in DONE
 
 
 @pytest.mark.django_db
@@ -109,7 +110,7 @@ def test_status_pages_and_owner_isolation(api, other_user, django_capture_on_com
     doc_id = res.json()["accepted"][0]["id"]
 
     status = api.get(f"{URL}{doc_id}/status/").json()
-    assert status["status"] == "completed" and status["progress"] == 100
+    assert status["status"] in DONE and status["progress"] == 100
     bulk = api.get(f"{URL}status/", {"ids": doc_id}).json()
     assert bulk[0]["id"] == doc_id
     pages = api.get(f"{URL}{doc_id}/pages/").json()

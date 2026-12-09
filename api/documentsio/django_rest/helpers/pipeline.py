@@ -40,6 +40,7 @@ def reset_for_processing(document: Document) -> None:
             attempts=F("attempts") + 1,
             processed_at=None,
             processing_ms=None,
+            started_at=timezone.now(),
             updated_at=timezone.now(),
         )
     document.refresh_from_db()
