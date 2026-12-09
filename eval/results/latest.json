@@ -81,16 +81,16 @@
     "invoice_precision": 100.0,
     "field_accuracy": {
       "invoice_number": 81.6,
-      "invoice_date": 71.4,
-      "supplier_name": 71.4,
+      "invoice_date": 81.6,
+      "supplier_name": 81.6,
       "customer_name": 81.6,
       "subtotal": 81.6,
       "tax": 81.6,
       "total": 81.6,
       "currency": 81.6
     },
-    "overall_field_accuracy": 79.1,
-    "invoices_fully_correct": 71.4,
+    "overall_field_accuracy": 81.6,
+    "invoices_fully_correct": 81.6,
     "invented_values": {},
     "line_items": {
       "precision": 100.0,
@@ -148,12 +148,12 @@
     ],
     "clean_auto_approved_rate": 25.0,
     "processing_ms": {
-      "mean": 1084,
-      "p50": 1147,
-      "p95": 1552,
-      "max": 1615
+      "mean": 1048,
+      "p50": 1126,
+      "p95": 1426,
+      "max": 1556
     },
-    "wall_seconds": 6.7,
+    "wall_seconds": 6.6,
     "extraction_methods": {
       "rules": 20,
       "column_mapping": 20
@@ -164,21 +164,21 @@
         "success_rate": 100.0,
         "invoice_recall": 100.0,
         "field_accuracy": 100.0,
-        "median_ms": 831
+        "median_ms": 725
       },
       "digital_pdf": {
         "documents": 9,
         "success_rate": 100.0,
         "invoice_recall": 100.0,
-        "field_accuracy": 91.7,
-        "median_ms": 1404
+        "field_accuracy": 100.0,
+        "median_ms": 1132
       },
       "duplicate": {
         "documents": 1,
         "success_rate": 100.0,
         "invoice_recall": 100.0,
         "field_accuracy": 100.0,
-        "median_ms": 582
+        "median_ms": 598
       },
       "image": {
         "documents": 5,
@@ -191,15 +191,15 @@
         "documents": 2,
         "success_rate": 100.0,
         "invoice_recall": 100.0,
-        "field_accuracy": 91.7,
-        "median_ms": 1290
+        "field_accuracy": 100.0,
+        "median_ms": 1320
       },
       "multipage_pdf": {
         "documents": 1,
         "success_rate": 100.0,
         "invoice_recall": 100.0,
         "field_accuracy": 100.0,
-        "median_ms": 1180
+        "median_ms": 1123
       },
       "scanned_pdf": {
         "documents": 3,
@@ -213,22 +213,22 @@
         "success_rate": 100.0,
         "invoice_recall": 100.0,
         "field_accuracy": 100.0,
-        "median_ms": 1050
+        "median_ms": 1216
       },
       "validation": {
         "documents": 3,
         "success_rate": 100.0,
         "invoice_recall": 100.0,
         "field_accuracy": 100.0,
-        "median_ms": 605
+        "median_ms": 561
       }
     }
   },
   "run": {
     "labels_seed": 1309,
     "api": "http://localhost:8000",
-    "wall_seconds": 6.7,
-    "run_at": "2026-12-09T17:06:27+00:00",
+    "wall_seconds": 6.6,
+    "run_at": "2026-12-09T17:54:48+00:00",
     "results": [
       {
         "file": "digital_01.pdf",
@@ -237,7 +237,7 @@
         "notes": "",
         "outcome": "needs_review",
         "error": "",
-        "processing_ms": 1420,
+        "processing_ms": 1130,
         "pages": 1,
         "ocr_pages": 0,
         "duplicate_of": null,
@@ -262,7 +262,7 @@
             "method": "rules",
             "line_items": [
               {
-                "id": 20,
+                "id": 146,
                 "position": 1,
                 "description": "Cloud hosting (monthly)",
                 "quantity": "5.0000",
@@ -270,7 +270,7 @@
                 "amount": "3791.3000"
               },
               {
-                "id": 21,
+                "id": 147,
                 "position": 2,
                 "description": "USB-C docking station",
                 "quantity": "12.0000",
@@ -278,7 +278,7 @@
                 "amount": "9272.4000"
               },
               {
-                "id": 22,
+                "id": 148,
                 "position": 3,
                 "description": "SSL certificate",
                 "quantity": "10.0000",
@@ -286,7 +286,7 @@
                 "amount": "6860.9000"
               },
               {
-                "id": 23,
+                "id": 149,
                 "position": 4,
                 "description": "Technical support plan",
                 "quantity": "5.0000",
@@ -345,7 +345,7 @@
         "notes": "",
         "outcome": "needs_review",
         "error": "",
-        "processing_ms": 1114,
+        "processing_ms": 1132,
         "pages": 1,
         "ocr_pages": 0,
         "duplicate_of": null,
@@ -370,7 +370,7 @@
             "method": "rules",
             "line_items": [
               {
-                "id": 15,
+                "id": 152,
                 "position": 1,
                 "description": "Managed database instance",
                 "quantity": "5.0000",
@@ -378,7 +378,7 @@
                 "amount": "4264.7500"
               },
               {
-                "id": 16,
+                "id": 153,
                 "position": 2,
                 "description": "Consulting hours",
                 "quantity": "1.0000",
@@ -386,7 +386,7 @@
                 "amount": "61.0800"
               },
               {
-                "id": 17,
+                "id": 154,
                 "position": 3,
                 "description": "Office chairs",
                 "quantity": "12.0000",
@@ -394,7 +394,7 @@
                 "amount": "5880.4800"
               },
               {
-                "id": 18,
+                "id": 155,
                 "position": 4,
                 "description": "Laptop stand",
                 "quantity": "1.0000",
@@ -402,7 +402,7 @@
                 "amount": "399.4800"
               },
               {
-                "id": 19,
+                "id": 156,
                 "position": 5,
                 "description": "Copy paper A4 (box)",
                 "quantity": "10.0000",
@@ -467,13 +467,12 @@
         "notes": "",
         "outcome": "needs_review",
         "error": "",
-        "processing_ms": 1404,
+        "processing_ms": 1325,
         "pages": 1,
         "ocr_pages": 0,
         "duplicate_of": null,
         "rules": [
-          "low_confidence",
-          "missing_field"
+          "low_confidence"
         ],
         "methods": [
           "rules"
@@ -481,19 +480,19 @@
         "invoices": [
           {
             "invoice_number": "INV-2025-4237",
-            "invoice_date": null,
-            "supplier_name": "Customer: Kennedy Ltd",
+            "invoice_date": "2025-01-27",
+            "supplier_name": "Smith Ltd",
             "customer_name": "Kennedy Ltd",
             "subtotal": "8233.1900",
             "tax": "411.6600",
             "total": "8644.8500",
             "currency": "EUR",
             "review_status": "needs_review",
-            "overall_confidence": 0.4375,
+            "overall_confidence": 0.5,
             "method": "rules",
             "line_items": [
               {
-                "id": 26,
+                "id": 157,
                 "position": 1,
                 "description": "Copy paper A4 (box)",
                 "quantity": "2.0000",
@@ -501,7 +500,7 @@
                 "amount": "423.3200"
               },
               {
-                "id": 27,
+                "id": 158,
                 "position": 2,
                 "description": "Security audit",
                 "quantity": "3.0000",
@@ -509,7 +508,7 @@
                 "amount": "308.9700"
               },
               {
-                "id": 28,
+                "id": 159,
                 "position": 3,
                 "description": "Laptop stand",
                 "quantity": "1.0000",
@@ -517,7 +516,7 @@
                 "amount": "34.7000"
               },
               {
-                "id": 29,
+                "id": 160,
                 "position": 4,
                 "description": "Printer toner cartridge",
                 "quantity": "10.0000",
@@ -576,7 +575,7 @@
         "notes": "",
         "outcome": "needs_review",
         "error": "",
-        "processing_ms": 1258,
+        "processing_ms": 1115,
         "pages": 1,
         "ocr_pages": 0,
         "duplicate_of": null,
@@ -601,7 +600,7 @@
             "method": "rules",
             "line_items": [
               {
-                "id": 24,
+                "id": 150,
                 "position": 1,
                 "description": "Managed database instance",
                 "quantity": "1.0000",
@@ -609,7 +608,7 @@
                 "amount": "423.3200"
               },
               {
-                "id": 25,
+                "id": 151,
                 "position": 2,
                 "description": "Printer toner cartridge",
                 "quantity": "2.0000",
@@ -656,7 +655,7 @@
         "notes": "",
         "outcome": "needs_review",
         "error": "",
-        "processing_ms": 1457,
+        "processing_ms": 1385,
         "pages": 1,
         "ocr_pages": 0,
         "duplicate_of": null,
@@ -681,7 +680,7 @@
             "method": "rules",
             "line_items": [
               {
-                "id": 30,
+                "id": 161,
                 "position": 1,
                 "description": "Consulting hours",
                 "quantity": "1.0000",
@@ -689,7 +688,7 @@
                 "amount": "119.6200"
               },
               {
-                "id": 31,
+                "id": 162,
                 "position": 2,
                 "description": "Data migration service",
                 "quantity": "12.0000",
@@ -697,7 +696,7 @@
                 "amount": "4818.4800"
               },
               {
-                "id": 32,
+                "id": 163,
                 "position": 3,
                 "description": "Shipping & handling",
                 "quantity": "10.0000",
@@ -705,7 +704,7 @@
                 "amount": "8381.9000"
               },
               {
-                "id": 33,
+                "id": 164,
                 "position": 4,
                 "description": "Printer toner cartridge",
                 "quantity": "5.0000",
@@ -713,7 +712,7 @@
                 "amount": "4232.3500"
               },
               {
-                "id": 34,
+                "id": 165,
                 "position": 5,
                 "description": "Network switch 24-port",
                 "quantity": "1.0000",
@@ -721,7 +720,7 @@
                 "amount": "179.0100"
               },
               {
-                "id": 35,
+                "id": 166,
                 "position": 6,
                 "description": "Training workshop",
                 "quantity": "10.0000",
@@ -792,13 +791,12 @@
         "notes": "",
         "outcome": "needs_review",
         "error": "",
-        "processing_ms": 1549,
+        "processing_ms": 1419,
         "pages": 1,
         "ocr_pages": 0,
         "duplicate_of": null,
         "rules": [
-          "low_confidence",
-          "missing_field"
+          "low_confidence"
         ],
         "methods": [
           "rules"
@@ -806,19 +804,19 @@
         "invoices": [
           {
             "invoice_number": "BILL-2024-20411",
-            "invoice_date": null,
-            "supplier_name": "Customer: Woodard Group",
+            "invoice_date": "2024-01-27",
+            "supplier_name": "Garcia PLC",
             "customer_name": "Woodard Group",
             "subtotal": "1440.9200",
             "tax": "108.0700",
             "total": "1548.9900",
             "currency": "USD",
             "review_status": "needs_review",
-            "overall_confidence": 0.4375,
+            "overall_confidence": 0.5,
             "method": "rules",
             "line_items": [
               {
-                "id": 36,
+                "id": 167,
                 "position": 1,
                 "description": "Technical support plan",
                 "quantity": "4.0000",
@@ -859,7 +857,7 @@
         "notes": "",
         "outcome": "needs_review",
         "error": "",
-        "processing_ms": 1615,
+        "processing_ms": 1556,
         "pages": 1,
         "ocr_pages": 0,
         "duplicate_of": null,
@@ -884,7 +882,7 @@
             "method": "rules",
             "line_items": [
               {
-                "id": 37,
+                "id": 168,
                 "position": 1,
                 "description": "SSL certificate",
                 "quantity": "1.0000",
@@ -925,7 +923,7 @@
         "notes": "",
         "outcome": "needs_review",
         "error": "",
-        "processing_ms": 924,
+        "processing_ms": 879,
         "pages": 1,
         "ocr_pages": 0,
         "duplicate_of": null,
@@ -950,7 +948,7 @@
             "method": "rules",
             "line_items": [
               {
-                "id": 38,
+                "id": 169,
                 "position": 1,
                 "description": "Software licence - annual",
                 "quantity": "1.0000",
@@ -991,13 +989,12 @@
         "notes": "",
         "outcome": "needs_review",
         "error": "",
-        "processing_ms": 1034,
+        "processing_ms": 1027,
         "pages": 1,
         "ocr_pages": 0,
         "duplicate_of": null,
         "rules": [
-          "low_confidence",
-          "missing_field"
+          "low_confidence"
         ],
         "methods": [
           "rules"
@@ -1005,19 +1002,19 @@
         "invoices": [
           {
             "invoice_number": "IN-2024-32722",
-            "invoice_date": null,
-            "supplier_name": "Customer: Martin, Lee and Scott",
+            "invoice_date": "2024-04-18",
+            "supplier_name": "Cooper-Powers",
             "customer_name": "Martin, Lee and Scott",
             "subtotal": "1079.5100",
             "tax": "53.9800",
             "total": "1133.4900",
             "currency": "USD",
             "review_status": "needs_review",
-            "overall_confidence": 0.4375,
+            "overall_confidence": 0.5,
             "method": "rules",
             "line_items": [
               {
-                "id": 39,
+                "id": 170,
                 "position": 1,
                 "description": "Network switch 24-port",
                 "quantity": "1.0000",
@@ -1025,7 +1022,7 @@
                 "amount": "182.8300"
               },
               {
-                "id": 40,
+                "id": 171,
                 "position": 2,
                 "description": "USB-C docking station",
                 "quantity": "4.0000",
@@ -1072,13 +1069,12 @@
         "notes": "",
         "outcome": "needs_review",
         "error": "",
-        "processing_ms": 1211,
+        "processing_ms": 1322,
         "pages": 3,
         "ocr_pages": 0,
         "duplicate_of": null,
         "rules": [
-          "low_confidence",
-          "missing_field"
+          "low_confidence"
         ],
         "methods": [
           "rules"
@@ -1098,7 +1094,7 @@
             "method": "rules",
             "line_items": [
               {
-                "id": 41,
+                "id": 172,
                 "position": 1,
                 "description": "Data migration service",
                 "quantity": "12.0000",
@@ -1106,7 +1102,7 @@
                 "amount": "3344.8800"
               },
               {
-                "id": 42,
+                "id": 173,
                 "position": 2,
                 "description": "Laptop stand",
                 "quantity": "12.0000",
@@ -1129,7 +1125,7 @@
             "method": "rules",
             "line_items": [
               {
-                "id": 43,
+                "id": 174,
                 "position": 1,
                 "description": "Data migration service",
                 "quantity": "10.0000",
@@ -1137,7 +1133,7 @@
                 "amount": "1374.9000"
               },
               {
-                "id": 44,
+                "id": 175,
                 "position": 2,
                 "description": "Data migration service",
                 "quantity": "1.0000",
@@ -1145,7 +1141,7 @@
                 "amount": "158.0700"
               },
               {
-                "id": 45,
+                "id": 176,
                 "position": 3,
                 "description": "Printer toner cartridge",
                 "quantity": "12.0000",
@@ -1153,7 +1149,7 @@
                 "amount": "988.5600"
               },
               {
-                "id": 46,
+                "id": 177,
                 "position": 4,
                 "description": "Copy paper A4 (box)",
                 "quantity": "2.0000",
@@ -1161,7 +1157,7 @@
                 "amount": "371.4800"
               },
               {
-                "id": 47,
+                "id": 178,
                 "position": 5,
                 "description": "Printer toner cartridge",
                 "quantity": "2.0000",
@@ -1169,7 +1165,7 @@
                 "amount": "966.1600"
               },
               {
-                "id": 48,
+                "id": 179,
                 "position": 6,
                 "description": "Security audit",
                 "quantity": "2.0000",
@@ -1180,19 +1176,19 @@
           },
           {
             "invoice_number": "IN-2025-88542",
-            "invoice_date": null,
-            "supplier_name": "Customer: Johnson, Martinez and Green",
+            "invoice_date": "2025-07-30",
+            "supplier_name": "Davis, Cantrell and Mccarty",
             "customer_name": "Johnson, Martinez and Green",
             "subtotal": "7666.3200",
             "tax": "766.6300",
             "total": "8432.9500",
             "currency": "EUR",
             "review_status": "needs_review",
-            "overall_confidence": 0.4375,
+            "overall_confidence": 0.5,
             "method": "rules",
             "line_items": [
               {
-                "id": 49,
+                "id": 180,
                 "position": 1,
                 "description": "Technical support plan",
                 "quantity": "12.0000",
@@ -1200,7 +1196,7 @@
                 "amount": "7418.5200"
               },
               {
-                "id": 50,
+                "id": 181,
                 "position": 2,
                 "description": "Shipping & handling",
                 "quantity": "5.0000",
@@ -1319,13 +1315,12 @@
         "notes": "",
         "outcome": "needs_review",
         "error": "",
-        "processing_ms": 1368,
+        "processing_ms": 1317,
         "pages": 3,
         "ocr_pages": 0,
         "duplicate_of": null,
         "rules": [
-          "low_confidence",
-          "missing_field"
+          "low_confidence"
         ],
         "methods": [
           "rules"
@@ -1345,7 +1340,7 @@
             "method": "rules",
             "line_items": [
               {
-                "id": 51,
+                "id": 182,
                 "position": 1,
                 "description": "Printer toner cartridge",
                 "quantity": "1.0000",
@@ -1356,19 +1351,19 @@
           },
           {
             "invoice_number": "BILL-2024-75732",
-            "invoice_date": null,
-            "supplier_name": "Customer: May, Mclean and Jones",
+            "invoice_date": "2024-10-11",
+            "supplier_name": "Benson-Allen",
             "customer_name": "May, Mclean and Jones",
             "subtotal": "3262.4400",
             "tax": "244.6800",
             "total": "3507.1200",
             "currency": "GBP",
             "review_status": "needs_review",
-            "overall_confidence": 0.4375,
+            "overall_confidence": 0.5,
             "method": "rules",
             "line_items": [
               {
-                "id": 52,
+                "id": 183,
                 "position": 1,
                 "description": "Network switch 24-port",
                 "quantity": "12.0000",
@@ -1391,7 +1386,7 @@
             "method": "rules",
             "line_items": [
               {
-                "id": 53,
+                "id": 184,
                 "position": 1,
                 "description": "Managed database instance",
                 "quantity": "2.0000",
@@ -1468,7 +1463,7 @@
         "notes": "60 line items across 2 pages",
         "outcome": "needs_review",
         "error": "",
-        "processing_ms": 1180,
+        "processing_ms": 1123,
         "pages": 2,
         "ocr_pages": 0,
         "duplicate_of": null,
@@ -1493,7 +1488,7 @@
             "method": "rules",
             "line_items": [
               {
-                "id": 54,
+                "id": 185,
                 "position": 1,
                 "description": "Data migration service",
                 "quantity": "5.0000",
@@ -1501,7 +1496,7 @@
                 "amount": "4286.9000"
               },
               {
-                "id": 55,
+                "id": 186,
                 "position": 2,
                 "description": "Printer toner cartridge",
                 "quantity": "3.0000",
@@ -1509,7 +1504,7 @@
                 "amount": "1070.0400"
               },
               {
-                "id": 56,
+                "id": 187,
                 "position": 3,
                 "description": "Copy paper A4 (box)",
                 "quantity": "12.0000",
@@ -1517,7 +1512,7 @@
                 "amount": "4306.2000"
               },
               {
-                "id": 57,
+                "id": 188,
                 "position": 4,
                 "description": "Printer toner cartridge",
                 "quantity": "3.0000",
@@ -1525,7 +1520,7 @@
                 "amount": "368.1600"
               },
               {
-                "id": 58,
+                "id": 189,
                 "position": 5,
                 "description": "USB-C docking station",
                 "quantity": "1.0000",
@@ -1533,7 +1528,7 @@
                 "amount": "489.5700"
               },
               {
-                "id": 59,
+                "id": 190,
                 "position": 6,
                 "description": "Shipping & handling",
                 "quantity": "1.0000",
@@ -1541,7 +1536,7 @@
                 "amount": "774.6400"
               },
               {
-                "id": 60,
+                "id": 191,
                 "position": 7,
                 "description": "Cloud hosting (monthly)",
                 "quantity": "2.0000",
@@ -1549,7 +1544,7 @@
                 "amount": "1736.1000"
               },
               {
-                "id": 61,
+                "id": 192,
                 "position": 8,
                 "description": "Shipping & handling",
                 "quantity": "1.0000",
@@ -1557,7 +1552,7 @@
                 "amount": "273.4100"
               },
               {
-                "id": 62,
+                "id": 193,
                 "position": 9,
                 "description": "Laptop stand",
                 "quantity": "3.0000",
@@ -1565,7 +1560,7 @@
                 "amount": "49.4700"
               },
               {
-                "id": 63,
+                "id": 194,
                 "position": 10,
                 "description": "Laptop stand",
                 "quantity": "3.0000",
@@ -1573,7 +1568,7 @@
                 "amount": "1507.8600"
               },
               {
-                "id": 64,
+                "id": 195,
                 "position": 11,
                 "description": "Training workshop",
                 "quantity": "10.0000",
@@ -1581,7 +1576,7 @@
                 "amount": "7159.2000"
               },
               {
-                "id": 65,
+                "id": 196,
                 "position": 12,
                 "description": "Software licence - annual",
                 "quantity": "5.0000",
@@ -1589,7 +1584,7 @@
                 "amount": "2694.8500"
               },
               {
-                "id": 66,
+                "id": 197,
                 "position": 13,
                 "description": "SSL certificate",
                 "quantity": "1.0000",
@@ -1597,7 +1592,7 @@
                 "amount": "658.4100"
               },
               {
-                "id": 67,
+                "id": 198,
                 "position": 14,
                 "description": "Printer toner cartridge",
                 "quantity": "12.0000",
@@ -1605,7 +1600,7 @@
                 "amount": "9093.1200"
               },
               {
-                "id": 68,
+                "id": 199,
                 "position": 15,
                 "description": "Printer toner cartridge",
                 "quantity": "2.0000",
@@ -1613,7 +1608,7 @@
                 "amount": "258.3200"
               },
               {
-                "id": 69,
+                "id": 200,
                 "position": 16,
                 "description": "Printer toner cartridge",
                 "quantity": "4.0000",
@@ -1621,7 +1616,7 @@
                 "amount": "443.2000"
               },
               {
-                "id": 70,
+                "id": 201,
                 "position": 17,
                 "description": "SSL certificate",
                 "quantity": "12.0000",
@@ -1629,7 +1624,7 @@
                 "amount": "3201.6000"
               },
               {
-                "id": 71,
+                "id": 202,
                 "position": 18,
                 "description": "Shipping & handling",
                 "quantity": "3.0000",
@@ -1637,7 +1632,7 @@
                 "amount": "1498.8000"
               },
               {
-                "id": 72,
+                "id": 203,
                 "position": 19,
                 "description": "Security audit",
                 "quantity": "2.0000",
@@ -1645,7 +1640,7 @@
                 "amount": "1569.8000"
               },
               {
-                "id": 73,
+                "id": 204,
                 "position": 20,
                 "description": "Shipping & handling",
                 "quantity": "12.0000",
@@ -1653,7 +1648,7 @@
                 "amount": "5238.7200"
               },
               {
-                "id": 74,
+                "id": 205,
                 "position": 21,
                 "description": "Data migration service",
                 "quantity": "10.0000",
@@ -1661,7 +1656,7 @@
                 "amount": "2492.6000"
               },
               {
-                "id": 75,
+                "id": 206,
                 "position": 22,
                 "description": "Software licence - annual",
                 "quantity": "2.0000",
@@ -1669,7 +1664,7 @@
                 "amount": "1040.8800"
               },
               {
-                "id": 76,
+                "id": 207,
                 "position": 23,
                 "description": "Software licence - annual",
                 "quantity": "12.0000",
@@ -1677,7 +1672,7 @@
                 "amount": "3068.8800"
               },
               {
-                "id": 77,
+                "id": 208,
                 "position": 24,
                 "description": "Technical support plan",
                 "quantity": "3.0000",
@@ -1685,7 +1680,7 @@
                 "amount": "1969.0200"
               },
               {
-                "id": 78,
+                "id": 209,
                 "position": 25,
                 "description": "USB-C docking station",
                 "quantity": "3.0000",
@@ -1693,7 +1688,7 @@
                 "amount": "550.8600"
               },
               {
-                "id": 79,
+                "id": 210,
                 "position": 26,
                 "description": "SSL certificate",
                 "quantity": "3.0000",
@@ -1701,7 +1696,7 @@
                 "amount": "1250.2200"
               },
               {
-                "id": 80,
+                "id": 211,
                 "position": 27,
                 "description": "Cloud hosting (monthly)",
                 "quantity": "1.0000",
@@ -1709,7 +1704,7 @@
                 "amount": "743.6900"
               },
               {
-                "id": 81,
+                "id": 212,
                 "position": 28,
                 "description": "SSL certificate",
                 "quantity": "3.0000",
@@ -1717,7 +1712,7 @@
                 "amount": "2180.9100"
               },
               {
-                "id": 82,
+                "id": 213,
                 "position": 29,
                 "description": "Software licence - annual",
                 "quantity": "12.0000",
@@ -1725,7 +1720,7 @@
                 "amount": "3723.2400"
               },
               {
-                "id": 83,
+                "id": 214,
                 "position": 30,
                 "description": "Copy paper A4 (box)",
                 "quantity": "1.0000",
@@ -1733,7 +1728,7 @@
                 "amount": "211.5000"
               },
               {
-                "id": 84,
+                "id": 215,
                 "position": 31,
                 "description": "Network switch 24-port",
                 "quantity": "5.0000",
@@ -1741,7 +1736,7 @@
                 "amount": "3259.9000"
               },
               {
-                "id": 85,
+                "id": 216,
                 "position": 32,
                 "description": "Printer toner cartridge",
                 "quantity": "3.0000",
@@ -1749,7 +1744,7 @@
                 "amount": "2566.3500"
               },
               {
-                "id": 86,
+                "id": 217,
                 "position": 33,
                 "description": "Copy paper A4 (box)",
                 "quantity": "4.0000",
@@ -1757,7 +1752,7 @@
                 "amount": "2741.1200"
               },
               {
-                "id": 87,
+                "id": 218,
                 "position": 34,
                 "description": "Training workshop",
                 "quantity": "1.0000",
@@ -1765,7 +1760,7 @@
                 "amount": "329.7300"
               },
               {
-                "id": 88,
+                "id": 219,
                 "position": 35,
                 "description": "Data migration service",
                 "quantity": "5.0000",
@@ -1773,7 +1768,7 @@
                 "amount": "2836.5000"
               },
               {
-                "id": 89,
+                "id": 220,
                 "position": 36,
                 "description": "USB-C docking station",
                 "quantity": "12.0000",
@@ -1781,7 +1776,7 @@
                 "amount": "5407.0800"
               },
               {
-                "id": 90,
+                "id": 221,
                 "position": 37,
                 "description": "Copy paper A4 (box)",
                 "quantity": "4.0000",
@@ -1789,7 +1784,7 @@
                 "amount": "1910.3600"
               },
               {
-                "id": 91,
+                "id": 222,
                 "position": 38,
                 "description": "Data migration service",
                 "quantity": "12.0000",
@@ -1797,7 +1792,7 @@
                 "amount": "464.4000"
               },
               {
-                "id": 92,
+                "id": 223,
                 "position": 39,
                 "description": "Network switch 24-port",
                 "quantity": "10.0000",
@@ -1805,7 +1800,7 @@
                 "amount": "4020.9000"
               },
               {
-                "id": 93,
+                "id": 224,
                 "position": 40,
                 "description": "Shipping & handling",
                 "quantity": "4.0000",
@@ -1813,7 +1808,7 @@
                 "amount": "2728.4000"
               },
               {
-                "id": 94,
+                "id": 225,
                 "position": 41,
                 "description": "Training workshop",
                 "quantity": "4.0000",
@@ -1821,7 +1816,7 @@
                 "amount": "2552.7600"
               },
               {
-                "id": 95,
+                "id": 226,
                 "position": 42,
                 "description": "Copy paper A4 (box)",
                 "quantity": "1.0000",
@@ -1829,7 +1824,7 @@
                 "amount": "277.5800"
               },
               {
-                "id": 96,
+                "id": 227,
                 "position": 43,
                 "description": "Printer toner cartridge",
                 "quantity": "3.0000",
@@ -1837,7 +1832,7 @@
                 "amount": "1360.1400"
               },
               {
-                "id": 97,
+                "id": 228,
                 "position": 44,
                 "description": "Managed database instance",
                 "quantity": "12.0000",
@@ -1845,7 +1840,7 @@
                 "amount": "7848.1200"
               },
               {
-                "id": 98,
+                "id": 229,
                 "position": 45,
                 "description": "Managed database instance",
                 "quantity": "1.0000",
@@ -1853,7 +1848,7 @@
                 "amount": "276.5400"
               },
               {
-                "id": 99,
+                "id": 230,
                 "position": 46,
                 "description": "Training workshop",
                 "quantity": "12.0000",
@@ -1861,7 +1856,7 @@
                 "amount": "1981.2000"
               },
               {
-                "id": 100,
+                "id": 231,
                 "position": 47,
                 "description": "Office chairs",
                 "quantity": "10.0000",
@@ -1869,7 +1864,7 @@
                 "amount": "2929.7000"
               },
               {
-                "id": 101,
+                "id": 232,
                 "position": 48,
                 "description": "Security audit",
                 "quantity": "1.0000",
@@ -1877,7 +1872,7 @@
                 "amount": "240.2600"
               },
               {
-                "id": 102,
+                "id": 233,
                 "position": 49,
                 "description": "Software licence - annual",
                 "quantity": "12.0000",
@@ -1885,7 +1880,7 @@
                 "amount": "3192.9600"
               },
               {
-                "id": 103,
+                "id": 234,
                 "position": 50,
                 "description": "Network switch 24-port",
                 "quantity": "2.0000",
@@ -1893,7 +1888,7 @@
                 "amount": "944.9800"
               },
               {
-                "id": 104,
+                "id": 235,
                 "position": 51,
                 "description": "Printer toner cartridge",
                 "quantity": "1.0000",
@@ -1901,7 +1896,7 @@
                 "amount": "85.2600"
               },
               {
-                "id": 105,
+                "id": 236,
                 "position": 52,
                 "description": "Data migration service",
                 "quantity": "2.0000",
@@ -1909,7 +1904,7 @@
                 "amount": "1588.6000"
               },
               {
-                "id": 106,
+                "id": 237,
                 "position": 53,
                 "description": "Laptop stand",
                 "quantity": "12.0000",
@@ -1917,7 +1912,7 @@
                 "amount": "10746.8400"
               },
               {
-                "id": 107,
+                "id": 238,
                 "position": 54,
                 "description": "Technical support plan",
                 "quantity": "2.0000",
@@ -1925,7 +1920,7 @@
                 "amount": "1614.7200"
               },
               {
-                "id": 108,
+                "id": 239,
                 "position": 55,
                 "description": "SSL certificate",
                 "quantity": "3.0000",
@@ -1933,7 +1928,7 @@
                 "amount": "2120.8200"
               },
               {
-                "id": 109,
+                "id": 240,
                 "position": 56,
                 "description": "Managed database instance",
                 "quantity": "3.0000",
@@ -1941,7 +1936,7 @@
                 "amount": "1893.1800"
               },
               {
-                "id": 110,
+                "id": 241,
                 "position": 57,
                 "description": "Network switch 24-port",
                 "quantity": "1.0000",
@@ -1949,7 +1944,7 @@
                 "amount": "871.7700"
               },
               {
-                "id": 111,
+                "id": 242,
                 "position": 58,
                 "description": "Software licence - annual",
                 "quantity": "10.0000",
@@ -1957,7 +1952,7 @@
                 "amount": "995.2000"
               },
               {
-                "id": 112,
+                "id": 243,
                 "position": 59,
                 "description": "Laptop stand",
                 "quantity": "5.0000",
@@ -1965,7 +1960,7 @@
                 "amount": "4215.8000"
               },
               {
-                "id": 113,
+                "id": 244,
                 "position": 60,
                 "description": "Software licence - annual",
                 "quantity": "12.0000",
@@ -2766,7 +2761,7 @@
         "notes": "2 sheets, title rows above header",
         "outcome": "completed",
         "error": "",
-        "processing_ms": 1359,
+        "processing_ms": 1247,
         "pages": 2,
         "ocr_pages": 0,
         "duplicate_of": null,
@@ -2789,7 +2784,7 @@
             "method": "column_mapping",
             "line_items": [
               {
-                "id": 114,
+                "id": 245,
                 "position": 1,
                 "description": "USB-C docking station",
                 "quantity": "2.0000",
@@ -2797,7 +2792,7 @@
                 "amount": "1349.2200"
               },
               {
-                "id": 115,
+                "id": 246,
                 "position": 2,
                 "description": "Software licence - annual",
                 "quantity": "12.0000",
@@ -2805,7 +2800,7 @@
                 "amount": "3109.9200"
               },
               {
-                "id": 116,
+                "id": 247,
                 "position": 3,
                 "description": "Consulting hours",
                 "quantity": "10.0000",
@@ -2828,7 +2823,7 @@
             "method": "column_mapping",
             "line_items": [
               {
-                "id": 117,
+                "id": 248,
                 "position": 1,
                 "description": "Laptop stand",
                 "quantity": "10.0000",
@@ -2836,7 +2831,7 @@
                 "amount": "3154.7000"
               },
               {
-                "id": 118,
+                "id": 249,
                 "position": 2,
                 "description": "Network switch 24-port",
                 "quantity": "12.0000",
@@ -2844,7 +2839,7 @@
                 "amount": "9309.3600"
               },
               {
-                "id": 119,
+                "id": 250,
                 "position": 3,
                 "description": "Consulting hours",
                 "quantity": "12.0000",
@@ -2852,7 +2847,7 @@
                 "amount": "9177.8400"
               },
               {
-                "id": 120,
+                "id": 251,
                 "position": 4,
                 "description": "Data migration service",
                 "quantity": "3.0000",
@@ -2875,7 +2870,7 @@
             "method": "column_mapping",
             "line_items": [
               {
-                "id": 121,
+                "id": 252,
                 "position": 1,
                 "description": "Cloud hosting (monthly)",
                 "quantity": "3.0000",
@@ -2883,7 +2878,7 @@
                 "amount": "2186.4000"
               },
               {
-                "id": 122,
+                "id": 253,
                 "position": 2,
                 "description": "Data migration service",
                 "quantity": "1.0000",
@@ -2891,7 +2886,7 @@
                 "amount": "312.0800"
               },
               {
-                "id": 123,
+                "id": 254,
                 "position": 3,
                 "description": "USB-C docking station",
                 "quantity": "4.0000",
@@ -2899,7 +2894,7 @@
                 "amount": "643.6800"
               },
               {
-                "id": 124,
+                "id": 255,
                 "position": 4,
                 "description": "Network switch 24-port",
                 "quantity": "10.0000",
@@ -2922,7 +2917,7 @@
             "method": "column_mapping",
             "line_items": [
               {
-                "id": 125,
+                "id": 256,
                 "position": 1,
                 "description": "Managed database instance",
                 "quantity": "10.0000",
@@ -3190,7 +3185,7 @@
         "notes": "",
         "outcome": "completed",
         "error": "",
-        "processing_ms": 740,
+        "processing_ms": 1185,
         "pages": 1,
         "ocr_pages": 0,
         "duplicate_of": null,
@@ -3313,7 +3308,7 @@
         "notes": "",
         "outcome": "completed",
         "error": "",
-        "processing_ms": 795,
+        "processing_ms": 610,
         "pages": 1,
         "ocr_pages": 0,
         "duplicate_of": null,
@@ -3336,7 +3331,7 @@
             "method": "column_mapping",
             "line_items": [
               {
-                "id": 126,
+                "id": 257,
                 "position": 1,
                 "description": "Software licence - annual",
                 "quantity": "10.0000",
@@ -3344,7 +3339,7 @@
                 "amount": "1822.2000"
               },
               {
-                "id": 127,
+                "id": 258,
                 "position": 2,
                 "description": "Security audit",
                 "quantity": "10.0000",
@@ -3367,7 +3362,7 @@
             "method": "column_mapping",
             "line_items": [
               {
-                "id": 128,
+                "id": 259,
                 "position": 1,
                 "description": "Printer toner cartridge",
                 "quantity": "12.0000",
@@ -3375,7 +3370,7 @@
                 "amount": "7165.0800"
               },
               {
-                "id": 129,
+                "id": 260,
                 "position": 2,
                 "description": "Copy paper A4 (box)",
                 "quantity": "3.0000",
@@ -3398,7 +3393,7 @@
             "method": "column_mapping",
             "line_items": [
               {
-                "id": 130,
+                "id": 261,
                 "position": 1,
                 "description": "Software licence - annual",
                 "quantity": "2.0000",
@@ -3406,7 +3401,7 @@
                 "amount": "1097.2600"
               },
               {
-                "id": 131,
+                "id": 262,
                 "position": 2,
                 "description": "Data migration service",
                 "quantity": "5.0000",
@@ -3414,7 +3409,7 @@
                 "amount": "3793.7500"
               },
               {
-                "id": 132,
+                "id": 263,
                 "position": 3,
                 "description": "Managed database instance",
                 "quantity": "10.0000",
@@ -3515,7 +3510,7 @@
         "notes": "semicolon delimiter, UTF-8 BOM",
         "outcome": "completed",
         "error": "",
-        "processing_ms": 867,
+        "processing_ms": 840,
         "pages": 1,
         "ocr_pages": 0,
         "duplicate_of": null,
@@ -3638,7 +3633,7 @@
         "notes": "total is 50.00 too high",
         "outcome": "needs_review",
         "error": "",
-        "processing_ms": 582,
+        "processing_ms": 635,
         "pages": 1,
         "ocr_pages": 0,
         "duplicate_of": null,
@@ -3664,7 +3659,7 @@
             "method": "rules",
             "line_items": [
               {
-                "id": 133,
+                "id": 264,
                 "position": 1,
                 "description": "Software licence - annual",
                 "quantity": "12.0000",
@@ -3672,7 +3667,7 @@
                 "amount": "9247.8000"
               },
               {
-                "id": 134,
+                "id": 265,
                 "position": 2,
                 "description": "USB-C docking station",
                 "quantity": "2.0000",
@@ -3680,7 +3675,7 @@
                 "amount": "244.3400"
               },
               {
-                "id": 135,
+                "id": 266,
                 "position": 3,
                 "description": "Technical support plan",
                 "quantity": "3.0000",
@@ -3688,7 +3683,7 @@
                 "amount": "1305.5700"
               },
               {
-                "id": 136,
+                "id": 267,
                 "position": 4,
                 "description": "Network switch 24-port",
                 "quantity": "1.0000",
@@ -3696,7 +3691,7 @@
                 "amount": "540.0500"
               },
               {
-                "id": 137,
+                "id": 268,
                 "position": 5,
                 "description": "Printer toner cartridge",
                 "quantity": "2.0000",
@@ -3763,7 +3758,7 @@
         "notes": "first line amount != qty x price",
         "outcome": "needs_review",
         "error": "",
-        "processing_ms": 605,
+        "processing_ms": 561,
         "pages": 1,
         "ocr_pages": 0,
         "duplicate_of": null,
@@ -3790,7 +3785,7 @@
             "method": "rules",
             "line_items": [
               {
-                "id": 138,
+                "id": 269,
                 "position": 1,
                 "description": "Training workshop",
                 "quantity": "3.0000",
@@ -3798,7 +3793,7 @@
                 "amount": "2686.4500"
               },
               {
-                "id": 139,
+                "id": 270,
                 "position": 2,
                 "description": "Copy paper A4 (box)",
                 "quantity": "3.0000",
@@ -3806,7 +3801,7 @@
                 "amount": "2409.1200"
               },
               {
-                "id": 140,
+                "id": 271,
                 "position": 3,
                 "description": "Office chairs",
                 "quantity": "5.0000",
@@ -3861,7 +3856,7 @@
         "notes": "no invoice number or date printed",
         "outcome": "needs_review",
         "error": "",
-        "processing_ms": 614,
+        "processing_ms": 550,
         "pages": 1,
         "ocr_pages": 0,
         "duplicate_of": null,
@@ -3887,7 +3882,7 @@
             "method": "rules",
             "line_items": [
               {
-                "id": 141,
+                "id": 272,
                 "position": 1,
                 "description": "SSL certificate",
                 "quantity": "10.0000",
@@ -3930,10 +3925,10 @@
         "notes": "",
         "outcome": "needs_review",
         "error": "",
-        "processing_ms": 582,
+        "processing_ms": 598,
         "pages": 1,
         "ocr_pages": 0,
-        "duplicate_of": "ee13cab0-5026-49c5-8260-2bb2477f4c65",
+        "duplicate_of": "1b80c658-2279-46ff-964e-c871b86663dd",
         "rules": [
           "duplicate_file",
           "low_confidence"
@@ -3956,7 +3951,7 @@
             "method": "rules",
             "line_items": [
               {
-                "id": 142,
+                "id": 273,
                 "position": 1,
                 "description": "Cloud hosting (monthly)",
                 "quantity": "5.0000",
@@ -3964,7 +3959,7 @@
                 "amount": "3791.3000"
               },
               {
-                "id": 143,
+                "id": 274,
                 "position": 2,
                 "description": "USB-C docking station",
                 "quantity": "12.0000",
@@ -3972,7 +3967,7 @@
                 "amount": "9272.4000"
               },
               {
-                "id": 144,
+                "id": 275,
                 "position": 3,
                 "description": "SSL certificate",
                 "quantity": "10.0000",
@@ -3980,7 +3975,7 @@
                 "amount": "6860.9000"
               },
               {
-                "id": 145,
+                "id": 276,
                 "position": 4,
                 "description": "Technical support plan",
                 "quantity": "5.0000",
