@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--color-slate-50);
+  color: var(--color-slate-900);
+}
+
+mark {
+  background: var(--color-amber-100);
+  color: inherit;
+  border-radius: 2px;
+  padding: 0 1px;
+}
