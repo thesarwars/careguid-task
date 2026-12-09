@@ -37,6 +37,7 @@ class Document(models.Model):
     )
     progress = models.PositiveSmallIntegerField(default=0, help_text="0-100")
     page_count = models.PositiveIntegerField(default=0)
+    parsed_pages = models.PositiveIntegerField(default=0)
     ocr_page_count = models.PositiveIntegerField(default=0)
     sheet_count = models.PositiveIntegerField(default=0)
     error_message = models.TextField(blank=True)
