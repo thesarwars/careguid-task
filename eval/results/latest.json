@@ -1,0 +1,4101 @@
+{
+  "metrics": {
+    "documents": 33,
+    "processable_documents": 28,
+    "corrupted_documents": 5,
+    "success_rate": 71.4,
+    "failure_rate": 28.6,
+    "failed_documents": [
+      {
+        "file": "scanned_good.pdf",
+        "outcome": "failed",
+        "error": "OCR engine (tesseract) is not installed on the worker; scanned pages cannot be read."
+      },
+      {
+        "file": "scanned_fair.pdf",
+        "outcome": "failed",
+        "error": "OCR engine (tesseract) is not installed on the worker; scanned pages cannot be read."
+      },
+      {
+        "file": "scanned_poor.pdf",
+        "outcome": "failed",
+        "error": "OCR engine (tesseract) is not installed on the worker; scanned pages cannot be read."
+      },
+      {
+        "file": "photo_good.png",
+        "outcome": "failed",
+        "error": "OCR engine (tesseract) is not installed on the worker; scanned pages cannot be read."
+      },
+      {
+        "file": "photo_fair.png",
+        "outcome": "failed",
+        "error": "OCR engine (tesseract) is not installed on the worker; scanned pages cannot be read."
+      },
+      {
+        "file": "receipt_good.jpg",
+        "outcome": "failed",
+        "error": "OCR engine (tesseract) is not installed on the worker; scanned pages cannot be read."
+      },
+      {
+        "file": "receipt_poor.jpg",
+        "outcome": "failed",
+        "error": "OCR engine (tesseract) is not installed on the worker; scanned pages cannot be read."
+      },
+      {
+        "file": "fax_batch.tiff",
+        "outcome": "failed",
+        "error": "OCR engine (tesseract) is not installed on the worker; scanned pages cannot be read."
+      }
+    ],
+    "corrupted_handled_rate": 100.0,
+    "corrupted_detail": [
+      {
+        "file": "truncated.pdf",
+        "outcome": "failed",
+        "reason": "The PDF is damaged or not a valid PDF file."
+      },
+      {
+        "file": "random_bytes.pdf",
+        "outcome": "rejected",
+        "reason": "The file content does not match a valid PDF file."
+      },
+      {
+        "file": "empty.csv",
+        "outcome": "rejected",
+        "reason": "The file is empty."
+      },
+      {
+        "file": "broken.xlsx",
+        "outcome": "rejected",
+        "reason": "The spreadsheet archive is damaged and cannot be opened."
+      },
+      {
+        "file": "blank_page.pdf",
+        "outcome": "failed",
+        "reason": "OCR engine (tesseract) is not installed on the worker; scanned pages cannot be read."
+      }
+    ],
+    "invoices_truth": 49,
+    "invoices_predicted": 40,
+    "invoice_recall": 81.6,
+    "invoice_precision": 100.0,
+    "field_accuracy": {
+      "invoice_number": 81.6,
+      "invoice_date": 71.4,
+      "supplier_name": 71.4,
+      "customer_name": 81.6,
+      "subtotal": 81.6,
+      "tax": 81.6,
+      "total": 81.6,
+      "currency": 81.6
+    },
+    "overall_field_accuracy": 79.1,
+    "invoices_fully_correct": 71.4,
+    "invented_values": {},
+    "line_items": {
+      "precision": 100.0,
+      "recall": 100.0,
+      "truth": 131,
+      "predicted": 131
+    },
+    "validation_flag_recall": 100.0,
+    "validation_flag_detail": [
+      {
+        "file": "bad_total.pdf",
+        "expected": [
+          "total_mismatch"
+        ],
+        "got": [
+          "low_confidence",
+          "total_mismatch"
+        ],
+        "status": "needs_review"
+      },
+      {
+        "file": "bad_line_math.pdf",
+        "expected": [
+          "line_item_math"
+        ],
+        "got": [
+          "line_item_math",
+          "line_items_mismatch",
+          "low_confidence"
+        ],
+        "status": "needs_review"
+      },
+      {
+        "file": "missing_fields.pdf",
+        "expected": [
+          "missing_field"
+        ],
+        "got": [
+          "low_confidence",
+          "missing_field"
+        ],
+        "status": "needs_review"
+      },
+      {
+        "file": "digital_01_copy.pdf",
+        "expected": [
+          "duplicate_file"
+        ],
+        "got": [
+          "duplicate_file",
+          "low_confidence"
+        ],
+        "status": "needs_review"
+      }
+    ],
+    "clean_auto_approved_rate": 25.0,
+    "processing_ms": {
+      "mean": 1084,
+      "p50": 1147,
+      "p95": 1552,
+      "max": 1615
+    },
+    "wall_seconds": 6.7,
+    "extraction_methods": {
+      "rules": 20,
+      "column_mapping": 20
+    },
+    "by_category": {
+      "csv": {
+        "documents": 2,
+        "success_rate": 100.0,
+        "invoice_recall": 100.0,
+        "field_accuracy": 100.0,
+        "median_ms": 831
+      },
+      "digital_pdf": {
+        "documents": 9,
+        "success_rate": 100.0,
+        "invoice_recall": 100.0,
+        "field_accuracy": 91.7,
+        "median_ms": 1404
+      },
+      "duplicate": {
+        "documents": 1,
+        "success_rate": 100.0,
+        "invoice_recall": 100.0,
+        "field_accuracy": 100.0,
+        "median_ms": 582
+      },
+      "image": {
+        "documents": 5,
+        "success_rate": 0.0,
+        "invoice_recall": 0.0,
+        "field_accuracy": 0.0,
+        "median_ms": null
+      },
+      "multi_invoice_pdf": {
+        "documents": 2,
+        "success_rate": 100.0,
+        "invoice_recall": 100.0,
+        "field_accuracy": 91.7,
+        "median_ms": 1290
+      },
+      "multipage_pdf": {
+        "documents": 1,
+        "success_rate": 100.0,
+        "invoice_recall": 100.0,
+        "field_accuracy": 100.0,
+        "median_ms": 1180
+      },
+      "scanned_pdf": {
+        "documents": 3,
+        "success_rate": 0.0,
+        "invoice_recall": 0.0,
+        "field_accuracy": 0.0,
+        "median_ms": null
+      },
+      "spreadsheet": {
+        "documents": 2,
+        "success_rate": 100.0,
+        "invoice_recall": 100.0,
+        "field_accuracy": 100.0,
+        "median_ms": 1050
+      },
+      "validation": {
+        "documents": 3,
+        "success_rate": 100.0,
+        "invoice_recall": 100.0,
+        "field_accuracy": 100.0,
+        "median_ms": 605
+      }
+    }
+  },
+  "run": {
+    "labels_seed": 1309,
+    "api": "http://localhost:8000",
+    "wall_seconds": 6.7,
+    "run_at": "2026-12-09T17:06:27+00:00",
+    "results": [
+      {
+        "file": "digital_01.pdf",
+        "category": "digital_pdf",
+        "expect": "processed",
+        "notes": "",
+        "outcome": "needs_review",
+        "error": "",
+        "processing_ms": 1420,
+        "pages": 1,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [
+          "low_confidence"
+        ],
+        "methods": [
+          "rules"
+        ],
+        "invoices": [
+          {
+            "invoice_number": "BILL-2024-9125",
+            "invoice_date": "2024-08-23",
+            "supplier_name": "Vasquez-Galloway",
+            "customer_name": "Good Inc",
+            "subtotal": "20669.6500",
+            "tax": "4133.9300",
+            "total": "24803.5800",
+            "currency": "EUR",
+            "review_status": "needs_review",
+            "overall_confidence": 0.5,
+            "method": "rules",
+            "line_items": [
+              {
+                "id": 20,
+                "position": 1,
+                "description": "Cloud hosting (monthly)",
+                "quantity": "5.0000",
+                "unit_price": "758.2600",
+                "amount": "3791.3000"
+              },
+              {
+                "id": 21,
+                "position": 2,
+                "description": "USB-C docking station",
+                "quantity": "12.0000",
+                "unit_price": "772.7000",
+                "amount": "9272.4000"
+              },
+              {
+                "id": 22,
+                "position": 3,
+                "description": "SSL certificate",
+                "quantity": "10.0000",
+                "unit_price": "686.0900",
+                "amount": "6860.9000"
+              },
+              {
+                "id": 23,
+                "position": 4,
+                "description": "Technical support plan",
+                "quantity": "5.0000",
+                "unit_price": "149.0100",
+                "amount": "745.0500"
+              }
+            ]
+          }
+        ],
+        "truth": [
+          {
+            "invoice_number": "BILL-2024-9125",
+            "invoice_date": "2024-08-23",
+            "supplier_name": "Vasquez-Galloway",
+            "customer_name": "Good Inc",
+            "subtotal": "20669.65",
+            "tax": "4133.93",
+            "total": "24803.58",
+            "currency": "EUR",
+            "line_items": [
+              {
+                "description": "Cloud hosting (monthly)",
+                "quantity": "5.00",
+                "unit_price": "758.26",
+                "amount": "3791.30"
+              },
+              {
+                "description": "USB-C docking station",
+                "quantity": "12.00",
+                "unit_price": "772.70",
+                "amount": "9272.40"
+              },
+              {
+                "description": "SSL certificate",
+                "quantity": "10.00",
+                "unit_price": "686.09",
+                "amount": "6860.90"
+              },
+              {
+                "description": "Technical support plan",
+                "quantity": "5.00",
+                "unit_price": "149.01",
+                "amount": "745.05"
+              }
+            ]
+          }
+        ],
+        "expect_review": false,
+        "expect_rules": [],
+        "expect_duplicate": false
+      },
+      {
+        "file": "digital_02.pdf",
+        "category": "digital_pdf",
+        "expect": "processed",
+        "notes": "",
+        "outcome": "needs_review",
+        "error": "",
+        "processing_ms": 1114,
+        "pages": 1,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [
+          "low_confidence"
+        ],
+        "methods": [
+          "rules"
+        ],
+        "invoices": [
+          {
+            "invoice_number": "BILL-2024-35899",
+            "invoice_date": "2024-04-06",
+            "supplier_name": "Burnett-Baker",
+            "customer_name": "Beard, Trevino and Valentine",
+            "subtotal": "10936.6900",
+            "tax": "2187.3400",
+            "total": "13124.0300",
+            "currency": "EUR",
+            "review_status": "needs_review",
+            "overall_confidence": 0.5,
+            "method": "rules",
+            "line_items": [
+              {
+                "id": 15,
+                "position": 1,
+                "description": "Managed database instance",
+                "quantity": "5.0000",
+                "unit_price": "852.9500",
+                "amount": "4264.7500"
+              },
+              {
+                "id": 16,
+                "position": 2,
+                "description": "Consulting hours",
+                "quantity": "1.0000",
+                "unit_price": "61.0800",
+                "amount": "61.0800"
+              },
+              {
+                "id": 17,
+                "position": 3,
+                "description": "Office chairs",
+                "quantity": "12.0000",
+                "unit_price": "490.0400",
+                "amount": "5880.4800"
+              },
+              {
+                "id": 18,
+                "position": 4,
+                "description": "Laptop stand",
+                "quantity": "1.0000",
+                "unit_price": "399.4800",
+                "amount": "399.4800"
+              },
+              {
+                "id": 19,
+                "position": 5,
+                "description": "Copy paper A4 (box)",
+                "quantity": "10.0000",
+                "unit_price": "33.0900",
+                "amount": "330.9000"
+              }
+            ]
+          }
+        ],
+        "truth": [
+          {
+            "invoice_number": "BILL-2024-35899",
+            "invoice_date": "2024-04-06",
+            "supplier_name": "Burnett-Baker",
+            "customer_name": "Beard, Trevino and Valentine",
+            "subtotal": "10936.69",
+            "tax": "2187.34",
+            "total": "13124.03",
+            "currency": "EUR",
+            "line_items": [
+              {
+                "description": "Managed database instance",
+                "quantity": "5.00",
+                "unit_price": "852.95",
+                "amount": "4264.75"
+              },
+              {
+                "description": "Consulting hours",
+                "quantity": "1.00",
+                "unit_price": "61.08",
+                "amount": "61.08"
+              },
+              {
+                "description": "Office chairs",
+                "quantity": "12.00",
+                "unit_price": "490.04",
+                "amount": "5880.48"
+              },
+              {
+                "description": "Laptop stand",
+                "quantity": "1.00",
+                "unit_price": "399.48",
+                "amount": "399.48"
+              },
+              {
+                "description": "Copy paper A4 (box)",
+                "quantity": "10.00",
+                "unit_price": "33.09",
+                "amount": "330.90"
+              }
+            ]
+          }
+        ],
+        "expect_review": false,
+        "expect_rules": [],
+        "expect_duplicate": false
+      },
+      {
+        "file": "digital_03.pdf",
+        "category": "digital_pdf",
+        "expect": "processed",
+        "notes": "",
+        "outcome": "needs_review",
+        "error": "",
+        "processing_ms": 1404,
+        "pages": 1,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [
+          "low_confidence",
+          "missing_field"
+        ],
+        "methods": [
+          "rules"
+        ],
+        "invoices": [
+          {
+            "invoice_number": "INV-2025-4237",
+            "invoice_date": null,
+            "supplier_name": "Customer: Kennedy Ltd",
+            "customer_name": "Kennedy Ltd",
+            "subtotal": "8233.1900",
+            "tax": "411.6600",
+            "total": "8644.8500",
+            "currency": "EUR",
+            "review_status": "needs_review",
+            "overall_confidence": 0.4375,
+            "method": "rules",
+            "line_items": [
+              {
+                "id": 26,
+                "position": 1,
+                "description": "Copy paper A4 (box)",
+                "quantity": "2.0000",
+                "unit_price": "211.6600",
+                "amount": "423.3200"
+              },
+              {
+                "id": 27,
+                "position": 2,
+                "description": "Security audit",
+                "quantity": "3.0000",
+                "unit_price": "102.9900",
+                "amount": "308.9700"
+              },
+              {
+                "id": 28,
+                "position": 3,
+                "description": "Laptop stand",
+                "quantity": "1.0000",
+                "unit_price": "34.7000",
+                "amount": "34.7000"
+              },
+              {
+                "id": 29,
+                "position": 4,
+                "description": "Printer toner cartridge",
+                "quantity": "10.0000",
+                "unit_price": "746.6200",
+                "amount": "7466.2000"
+              }
+            ]
+          }
+        ],
+        "truth": [
+          {
+            "invoice_number": "INV-2025-4237",
+            "invoice_date": "2025-01-27",
+            "supplier_name": "Smith Ltd",
+            "customer_name": "Kennedy Ltd",
+            "subtotal": "8233.19",
+            "tax": "411.66",
+            "total": "8644.85",
+            "currency": "EUR",
+            "line_items": [
+              {
+                "description": "Copy paper A4 (box)",
+                "quantity": "2.00",
+                "unit_price": "211.66",
+                "amount": "423.32"
+              },
+              {
+                "description": "Security audit",
+                "quantity": "3.00",
+                "unit_price": "102.99",
+                "amount": "308.97"
+              },
+              {
+                "description": "Laptop stand",
+                "quantity": "1.00",
+                "unit_price": "34.70",
+                "amount": "34.70"
+              },
+              {
+                "description": "Printer toner cartridge",
+                "quantity": "10.00",
+                "unit_price": "746.62",
+                "amount": "7466.20"
+              }
+            ]
+          }
+        ],
+        "expect_review": false,
+        "expect_rules": [],
+        "expect_duplicate": false
+      },
+      {
+        "file": "digital_04.pdf",
+        "category": "digital_pdf",
+        "expect": "processed",
+        "notes": "",
+        "outcome": "needs_review",
+        "error": "",
+        "processing_ms": 1258,
+        "pages": 1,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [
+          "low_confidence"
+        ],
+        "methods": [
+          "rules"
+        ],
+        "invoices": [
+          {
+            "invoice_number": "SI-2025-10207",
+            "invoice_date": "2025-04-09",
+            "supplier_name": "Jones and Sons",
+            "customer_name": "Parsons Group",
+            "subtotal": "990.8800",
+            "tax": "49.5400",
+            "total": "1040.4200",
+            "currency": "GBP",
+            "review_status": "needs_review",
+            "overall_confidence": 0.5,
+            "method": "rules",
+            "line_items": [
+              {
+                "id": 24,
+                "position": 1,
+                "description": "Managed database instance",
+                "quantity": "1.0000",
+                "unit_price": "423.3200",
+                "amount": "423.3200"
+              },
+              {
+                "id": 25,
+                "position": 2,
+                "description": "Printer toner cartridge",
+                "quantity": "2.0000",
+                "unit_price": "283.7800",
+                "amount": "567.5600"
+              }
+            ]
+          }
+        ],
+        "truth": [
+          {
+            "invoice_number": "SI-2025-10207",
+            "invoice_date": "2025-04-09",
+            "supplier_name": "Jones and Sons",
+            "customer_name": "Parsons Group",
+            "subtotal": "990.88",
+            "tax": "49.54",
+            "total": "1040.42",
+            "currency": "GBP",
+            "line_items": [
+              {
+                "description": "Managed database instance",
+                "quantity": "1.00",
+                "unit_price": "423.32",
+                "amount": "423.32"
+              },
+              {
+                "description": "Printer toner cartridge",
+                "quantity": "2.00",
+                "unit_price": "283.78",
+                "amount": "567.56"
+              }
+            ]
+          }
+        ],
+        "expect_review": false,
+        "expect_rules": [],
+        "expect_duplicate": false
+      },
+      {
+        "file": "digital_05.pdf",
+        "category": "digital_pdf",
+        "expect": "processed",
+        "notes": "",
+        "outcome": "needs_review",
+        "error": "",
+        "processing_ms": 1457,
+        "pages": 1,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [
+          "low_confidence"
+        ],
+        "methods": [
+          "rules"
+        ],
+        "invoices": [
+          {
+            "invoice_number": "INV-2024-34076",
+            "invoice_date": "2024-06-02",
+            "supplier_name": "Perez Group",
+            "customer_name": "Rodriguez PLC",
+            "subtotal": "25567.8600",
+            "tax": "5113.5700",
+            "total": "30681.4300",
+            "currency": "EUR",
+            "review_status": "needs_review",
+            "overall_confidence": 0.5,
+            "method": "rules",
+            "line_items": [
+              {
+                "id": 30,
+                "position": 1,
+                "description": "Consulting hours",
+                "quantity": "1.0000",
+                "unit_price": "119.6200",
+                "amount": "119.6200"
+              },
+              {
+                "id": 31,
+                "position": 2,
+                "description": "Data migration service",
+                "quantity": "12.0000",
+                "unit_price": "401.5400",
+                "amount": "4818.4800"
+              },
+              {
+                "id": 32,
+                "position": 3,
+                "description": "Shipping & handling",
+                "quantity": "10.0000",
+                "unit_price": "838.1900",
+                "amount": "8381.9000"
+              },
+              {
+                "id": 33,
+                "position": 4,
+                "description": "Printer toner cartridge",
+                "quantity": "5.0000",
+                "unit_price": "846.4700",
+                "amount": "4232.3500"
+              },
+              {
+                "id": 34,
+                "position": 5,
+                "description": "Network switch 24-port",
+                "quantity": "1.0000",
+                "unit_price": "179.0100",
+                "amount": "179.0100"
+              },
+              {
+                "id": 35,
+                "position": 6,
+                "description": "Training workshop",
+                "quantity": "10.0000",
+                "unit_price": "783.6500",
+                "amount": "7836.5000"
+              }
+            ]
+          }
+        ],
+        "truth": [
+          {
+            "invoice_number": "INV-2024-34076",
+            "invoice_date": "2024-06-02",
+            "supplier_name": "Perez Group",
+            "customer_name": "Rodriguez PLC",
+            "subtotal": "25567.86",
+            "tax": "5113.57",
+            "total": "30681.43",
+            "currency": "EUR",
+            "line_items": [
+              {
+                "description": "Consulting hours",
+                "quantity": "1.00",
+                "unit_price": "119.62",
+                "amount": "119.62"
+              },
+              {
+                "description": "Data migration service",
+                "quantity": "12.00",
+                "unit_price": "401.54",
+                "amount": "4818.48"
+              },
+              {
+                "description": "Shipping & handling",
+                "quantity": "10.00",
+                "unit_price": "838.19",
+                "amount": "8381.90"
+              },
+              {
+                "description": "Printer toner cartridge",
+                "quantity": "5.00",
+                "unit_price": "846.47",
+                "amount": "4232.35"
+              },
+              {
+                "description": "Network switch 24-port",
+                "quantity": "1.00",
+                "unit_price": "179.01",
+                "amount": "179.01"
+              },
+              {
+                "description": "Training workshop",
+                "quantity": "10.00",
+                "unit_price": "783.65",
+                "amount": "7836.50"
+              }
+            ]
+          }
+        ],
+        "expect_review": false,
+        "expect_rules": [],
+        "expect_duplicate": false
+      },
+      {
+        "file": "digital_06.pdf",
+        "category": "digital_pdf",
+        "expect": "processed",
+        "notes": "",
+        "outcome": "needs_review",
+        "error": "",
+        "processing_ms": 1549,
+        "pages": 1,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [
+          "low_confidence",
+          "missing_field"
+        ],
+        "methods": [
+          "rules"
+        ],
+        "invoices": [
+          {
+            "invoice_number": "BILL-2024-20411",
+            "invoice_date": null,
+            "supplier_name": "Customer: Woodard Group",
+            "customer_name": "Woodard Group",
+            "subtotal": "1440.9200",
+            "tax": "108.0700",
+            "total": "1548.9900",
+            "currency": "USD",
+            "review_status": "needs_review",
+            "overall_confidence": 0.4375,
+            "method": "rules",
+            "line_items": [
+              {
+                "id": 36,
+                "position": 1,
+                "description": "Technical support plan",
+                "quantity": "4.0000",
+                "unit_price": "360.2300",
+                "amount": "1440.9200"
+              }
+            ]
+          }
+        ],
+        "truth": [
+          {
+            "invoice_number": "BILL-2024-20411",
+            "invoice_date": "2024-01-27",
+            "supplier_name": "Garcia PLC",
+            "customer_name": "Woodard Group",
+            "subtotal": "1440.92",
+            "tax": "108.07",
+            "total": "1548.99",
+            "currency": "USD",
+            "line_items": [
+              {
+                "description": "Technical support plan",
+                "quantity": "4.00",
+                "unit_price": "360.23",
+                "amount": "1440.92"
+              }
+            ]
+          }
+        ],
+        "expect_review": false,
+        "expect_rules": [],
+        "expect_duplicate": false
+      },
+      {
+        "file": "digital_07.pdf",
+        "category": "digital_pdf",
+        "expect": "processed",
+        "notes": "",
+        "outcome": "needs_review",
+        "error": "",
+        "processing_ms": 1615,
+        "pages": 1,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [
+          "low_confidence"
+        ],
+        "methods": [
+          "rules"
+        ],
+        "invoices": [
+          {
+            "invoice_number": "INV-2024-99546",
+            "invoice_date": "2024-09-08",
+            "supplier_name": "Hebert Group",
+            "customer_name": "Miller, Soto and Deleon",
+            "subtotal": "677.7500",
+            "tax": "67.7800",
+            "total": "745.5300",
+            "currency": "GBP",
+            "review_status": "needs_review",
+            "overall_confidence": 0.5,
+            "method": "rules",
+            "line_items": [
+              {
+                "id": 37,
+                "position": 1,
+                "description": "SSL certificate",
+                "quantity": "1.0000",
+                "unit_price": "677.7500",
+                "amount": "677.7500"
+              }
+            ]
+          }
+        ],
+        "truth": [
+          {
+            "invoice_number": "INV-2024-99546",
+            "invoice_date": "2024-09-08",
+            "supplier_name": "Hebert Group",
+            "customer_name": "Miller, Soto and Deleon",
+            "subtotal": "677.75",
+            "tax": "67.78",
+            "total": "745.53",
+            "currency": "GBP",
+            "line_items": [
+              {
+                "description": "SSL certificate",
+                "quantity": "1.00",
+                "unit_price": "677.75",
+                "amount": "677.75"
+              }
+            ]
+          }
+        ],
+        "expect_review": false,
+        "expect_rules": [],
+        "expect_duplicate": false
+      },
+      {
+        "file": "digital_08.pdf",
+        "category": "digital_pdf",
+        "expect": "processed",
+        "notes": "",
+        "outcome": "needs_review",
+        "error": "",
+        "processing_ms": 924,
+        "pages": 1,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [
+          "low_confidence"
+        ],
+        "methods": [
+          "rules"
+        ],
+        "invoices": [
+          {
+            "invoice_number": "IN-2025-38080",
+            "invoice_date": "2025-06-06",
+            "supplier_name": "Alexander-Fields",
+            "customer_name": "Galvan-Mccall",
+            "subtotal": "606.0300",
+            "tax": "60.6000",
+            "total": "666.6300",
+            "currency": "GBP",
+            "review_status": "needs_review",
+            "overall_confidence": 0.5,
+            "method": "rules",
+            "line_items": [
+              {
+                "id": 38,
+                "position": 1,
+                "description": "Software licence - annual",
+                "quantity": "1.0000",
+                "unit_price": "606.0300",
+                "amount": "606.0300"
+              }
+            ]
+          }
+        ],
+        "truth": [
+          {
+            "invoice_number": "IN-2025-38080",
+            "invoice_date": "2025-06-06",
+            "supplier_name": "Alexander-Fields",
+            "customer_name": "Galvan-Mccall",
+            "subtotal": "606.03",
+            "tax": "60.60",
+            "total": "666.63",
+            "currency": "GBP",
+            "line_items": [
+              {
+                "description": "Software licence - annual",
+                "quantity": "1.00",
+                "unit_price": "606.03",
+                "amount": "606.03"
+              }
+            ]
+          }
+        ],
+        "expect_review": false,
+        "expect_rules": [],
+        "expect_duplicate": false
+      },
+      {
+        "file": "digital_09.pdf",
+        "category": "digital_pdf",
+        "expect": "processed",
+        "notes": "",
+        "outcome": "needs_review",
+        "error": "",
+        "processing_ms": 1034,
+        "pages": 1,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [
+          "low_confidence",
+          "missing_field"
+        ],
+        "methods": [
+          "rules"
+        ],
+        "invoices": [
+          {
+            "invoice_number": "IN-2024-32722",
+            "invoice_date": null,
+            "supplier_name": "Customer: Martin, Lee and Scott",
+            "customer_name": "Martin, Lee and Scott",
+            "subtotal": "1079.5100",
+            "tax": "53.9800",
+            "total": "1133.4900",
+            "currency": "USD",
+            "review_status": "needs_review",
+            "overall_confidence": 0.4375,
+            "method": "rules",
+            "line_items": [
+              {
+                "id": 39,
+                "position": 1,
+                "description": "Network switch 24-port",
+                "quantity": "1.0000",
+                "unit_price": "182.8300",
+                "amount": "182.8300"
+              },
+              {
+                "id": 40,
+                "position": 2,
+                "description": "USB-C docking station",
+                "quantity": "4.0000",
+                "unit_price": "224.1700",
+                "amount": "896.6800"
+              }
+            ]
+          }
+        ],
+        "truth": [
+          {
+            "invoice_number": "IN-2024-32722",
+            "invoice_date": "2024-04-18",
+            "supplier_name": "Cooper-Powers",
+            "customer_name": "Martin, Lee and Scott",
+            "subtotal": "1079.51",
+            "tax": "53.98",
+            "total": "1133.49",
+            "currency": "USD",
+            "line_items": [
+              {
+                "description": "Network switch 24-port",
+                "quantity": "1.00",
+                "unit_price": "182.83",
+                "amount": "182.83"
+              },
+              {
+                "description": "USB-C docking station",
+                "quantity": "4.00",
+                "unit_price": "224.17",
+                "amount": "896.68"
+              }
+            ]
+          }
+        ],
+        "expect_review": false,
+        "expect_rules": [],
+        "expect_duplicate": false
+      },
+      {
+        "file": "multi_invoice_1.pdf",
+        "category": "multi_invoice_pdf",
+        "expect": "processed",
+        "notes": "",
+        "outcome": "needs_review",
+        "error": "",
+        "processing_ms": 1211,
+        "pages": 3,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [
+          "low_confidence",
+          "missing_field"
+        ],
+        "methods": [
+          "rules"
+        ],
+        "invoices": [
+          {
+            "invoice_number": "IN-2024-24658",
+            "invoice_date": "2024-01-12",
+            "supplier_name": "Cole-Carson",
+            "customer_name": "King Inc",
+            "subtotal": "14137.2000",
+            "tax": "1413.7200",
+            "total": "15550.9200",
+            "currency": "EUR",
+            "review_status": "needs_review",
+            "overall_confidence": 0.5,
+            "method": "rules",
+            "line_items": [
+              {
+                "id": 41,
+                "position": 1,
+                "description": "Data migration service",
+                "quantity": "12.0000",
+                "unit_price": "278.7400",
+                "amount": "3344.8800"
+              },
+              {
+                "id": 42,
+                "position": 2,
+                "description": "Laptop stand",
+                "quantity": "12.0000",
+                "unit_price": "899.3600",
+                "amount": "10792.3200"
+              }
+            ]
+          },
+          {
+            "invoice_number": "IN-2024-61768",
+            "invoice_date": "2024-09-20",
+            "supplier_name": "Foster-Collins",
+            "customer_name": "Johnson and Sons",
+            "subtotal": "5345.1500",
+            "tax": "534.5200",
+            "total": "5879.6700",
+            "currency": "USD",
+            "review_status": "needs_review",
+            "overall_confidence": 0.5,
+            "method": "rules",
+            "line_items": [
+              {
+                "id": 43,
+                "position": 1,
+                "description": "Data migration service",
+                "quantity": "10.0000",
+                "unit_price": "137.4900",
+                "amount": "1374.9000"
+              },
+              {
+                "id": 44,
+                "position": 2,
+                "description": "Data migration service",
+                "quantity": "1.0000",
+                "unit_price": "158.0700",
+                "amount": "158.0700"
+              },
+              {
+                "id": 45,
+                "position": 3,
+                "description": "Printer toner cartridge",
+                "quantity": "12.0000",
+                "unit_price": "82.3800",
+                "amount": "988.5600"
+              },
+              {
+                "id": 46,
+                "position": 4,
+                "description": "Copy paper A4 (box)",
+                "quantity": "2.0000",
+                "unit_price": "185.7400",
+                "amount": "371.4800"
+              },
+              {
+                "id": 47,
+                "position": 5,
+                "description": "Printer toner cartridge",
+                "quantity": "2.0000",
+                "unit_price": "483.0800",
+                "amount": "966.1600"
+              },
+              {
+                "id": 48,
+                "position": 6,
+                "description": "Security audit",
+                "quantity": "2.0000",
+                "unit_price": "742.9900",
+                "amount": "1485.9800"
+              }
+            ]
+          },
+          {
+            "invoice_number": "IN-2025-88542",
+            "invoice_date": null,
+            "supplier_name": "Customer: Johnson, Martinez and Green",
+            "customer_name": "Johnson, Martinez and Green",
+            "subtotal": "7666.3200",
+            "tax": "766.6300",
+            "total": "8432.9500",
+            "currency": "EUR",
+            "review_status": "needs_review",
+            "overall_confidence": 0.4375,
+            "method": "rules",
+            "line_items": [
+              {
+                "id": 49,
+                "position": 1,
+                "description": "Technical support plan",
+                "quantity": "12.0000",
+                "unit_price": "618.2100",
+                "amount": "7418.5200"
+              },
+              {
+                "id": 50,
+                "position": 2,
+                "description": "Shipping & handling",
+                "quantity": "5.0000",
+                "unit_price": "49.5600",
+                "amount": "247.8000"
+              }
+            ]
+          }
+        ],
+        "truth": [
+          {
+            "invoice_number": "IN-2024-24658",
+            "invoice_date": "2024-01-12",
+            "supplier_name": "Cole-Carson",
+            "customer_name": "King Inc",
+            "subtotal": "14137.20",
+            "tax": "1413.72",
+            "total": "15550.92",
+            "currency": "EUR",
+            "line_items": [
+              {
+                "description": "Data migration service",
+                "quantity": "12.00",
+                "unit_price": "278.74",
+                "amount": "3344.88"
+              },
+              {
+                "description": "Laptop stand",
+                "quantity": "12.00",
+                "unit_price": "899.36",
+                "amount": "10792.32"
+              }
+            ]
+          },
+          {
+            "invoice_number": "IN-2024-61768",
+            "invoice_date": "2024-09-20",
+            "supplier_name": "Foster-Collins",
+            "customer_name": "Johnson and Sons",
+            "subtotal": "5345.15",
+            "tax": "534.52",
+            "total": "5879.67",
+            "currency": "USD",
+            "line_items": [
+              {
+                "description": "Data migration service",
+                "quantity": "10.00",
+                "unit_price": "137.49",
+                "amount": "1374.90"
+              },
+              {
+                "description": "Data migration service",
+                "quantity": "1.00",
+                "unit_price": "158.07",
+                "amount": "158.07"
+              },
+              {
+                "description": "Printer toner cartridge",
+                "quantity": "12.00",
+                "unit_price": "82.38",
+                "amount": "988.56"
+              },
+              {
+                "description": "Copy paper A4 (box)",
+                "quantity": "2.00",
+                "unit_price": "185.74",
+                "amount": "371.48"
+              },
+              {
+                "description": "Printer toner cartridge",
+                "quantity": "2.00",
+                "unit_price": "483.08",
+                "amount": "966.16"
+              },
+              {
+                "description": "Security audit",
+                "quantity": "2.00",
+                "unit_price": "742.99",
+                "amount": "1485.98"
+              }
+            ]
+          },
+          {
+            "invoice_number": "IN-2025-88542",
+            "invoice_date": "2025-07-30",
+            "supplier_name": "Davis, Cantrell and Mccarty",
+            "customer_name": "Johnson, Martinez and Green",
+            "subtotal": "7666.32",
+            "tax": "766.63",
+            "total": "8432.95",
+            "currency": "EUR",
+            "line_items": [
+              {
+                "description": "Technical support plan",
+                "quantity": "12.00",
+                "unit_price": "618.21",
+                "amount": "7418.52"
+              },
+              {
+                "description": "Shipping & handling",
+                "quantity": "5.00",
+                "unit_price": "49.56",
+                "amount": "247.80"
+              }
+            ]
+          }
+        ],
+        "expect_review": false,
+        "expect_rules": [],
+        "expect_duplicate": false
+      },
+      {
+        "file": "multi_invoice_2.pdf",
+        "category": "multi_invoice_pdf",
+        "expect": "processed",
+        "notes": "",
+        "outcome": "needs_review",
+        "error": "",
+        "processing_ms": 1368,
+        "pages": 3,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [
+          "low_confidence",
+          "missing_field"
+        ],
+        "methods": [
+          "rules"
+        ],
+        "invoices": [
+          {
+            "invoice_number": "IN-2024-65031",
+            "invoice_date": "2024-09-25",
+            "supplier_name": "Barker Inc",
+            "customer_name": "Gibson PLC",
+            "subtotal": "326.8100",
+            "tax": "32.6800",
+            "total": "359.4900",
+            "currency": "GBP",
+            "review_status": "needs_review",
+            "overall_confidence": 0.5,
+            "method": "rules",
+            "line_items": [
+              {
+                "id": 51,
+                "position": 1,
+                "description": "Printer toner cartridge",
+                "quantity": "1.0000",
+                "unit_price": "326.8100",
+                "amount": "326.8100"
+              }
+            ]
+          },
+          {
+            "invoice_number": "BILL-2024-75732",
+            "invoice_date": null,
+            "supplier_name": "Customer: May, Mclean and Jones",
+            "customer_name": "May, Mclean and Jones",
+            "subtotal": "3262.4400",
+            "tax": "244.6800",
+            "total": "3507.1200",
+            "currency": "GBP",
+            "review_status": "needs_review",
+            "overall_confidence": 0.4375,
+            "method": "rules",
+            "line_items": [
+              {
+                "id": 52,
+                "position": 1,
+                "description": "Network switch 24-port",
+                "quantity": "12.0000",
+                "unit_price": "271.8700",
+                "amount": "3262.4400"
+              }
+            ]
+          },
+          {
+            "invoice_number": "IN-2024-49932",
+            "invoice_date": "2024-12-13",
+            "supplier_name": "Allen and Sons",
+            "customer_name": "Guzman, Torres and Warner",
+            "subtotal": "1267.3400",
+            "tax": "126.7300",
+            "total": "1394.0700",
+            "currency": "USD",
+            "review_status": "needs_review",
+            "overall_confidence": 0.5,
+            "method": "rules",
+            "line_items": [
+              {
+                "id": 53,
+                "position": 1,
+                "description": "Managed database instance",
+                "quantity": "2.0000",
+                "unit_price": "633.6700",
+                "amount": "1267.3400"
+              }
+            ]
+          }
+        ],
+        "truth": [
+          {
+            "invoice_number": "IN-2024-65031",
+            "invoice_date": "2024-09-25",
+            "supplier_name": "Barker Inc",
+            "customer_name": "Gibson PLC",
+            "subtotal": "326.81",
+            "tax": "32.68",
+            "total": "359.49",
+            "currency": "GBP",
+            "line_items": [
+              {
+                "description": "Printer toner cartridge",
+                "quantity": "1.00",
+                "unit_price": "326.81",
+                "amount": "326.81"
+              }
+            ]
+          },
+          {
+            "invoice_number": "BILL-2024-75732",
+            "invoice_date": "2024-10-11",
+            "supplier_name": "Benson-Allen",
+            "customer_name": "May, Mclean and Jones",
+            "subtotal": "3262.44",
+            "tax": "244.68",
+            "total": "3507.12",
+            "currency": "GBP",
+            "line_items": [
+              {
+                "description": "Network switch 24-port",
+                "quantity": "12.00",
+                "unit_price": "271.87",
+                "amount": "3262.44"
+              }
+            ]
+          },
+          {
+            "invoice_number": "IN-2024-49932",
+            "invoice_date": "2024-12-13",
+            "supplier_name": "Allen and Sons",
+            "customer_name": "Guzman, Torres and Warner",
+            "subtotal": "1267.34",
+            "tax": "126.73",
+            "total": "1394.07",
+            "currency": "USD",
+            "line_items": [
+              {
+                "description": "Managed database instance",
+                "quantity": "2.00",
+                "unit_price": "633.67",
+                "amount": "1267.34"
+              }
+            ]
+          }
+        ],
+        "expect_review": false,
+        "expect_rules": [],
+        "expect_duplicate": false
+      },
+      {
+        "file": "multipage_invoice.pdf",
+        "category": "multipage_pdf",
+        "expect": "processed",
+        "notes": "60 line items across 2 pages",
+        "outcome": "needs_review",
+        "error": "",
+        "processing_ms": 1180,
+        "pages": 2,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [
+          "low_confidence"
+        ],
+        "methods": [
+          "rules"
+        ],
+        "invoices": [
+          {
+            "invoice_number": "IN-2025-4325",
+            "invoice_date": "2025-07-30",
+            "supplier_name": "Sullivan, White and Rangel",
+            "customer_name": "Jackson Group",
+            "subtotal": "141010.5000",
+            "tax": "7050.5300",
+            "total": "148061.0300",
+            "currency": "EUR",
+            "review_status": "needs_review",
+            "overall_confidence": 0.5,
+            "method": "rules",
+            "line_items": [
+              {
+                "id": 54,
+                "position": 1,
+                "description": "Data migration service",
+                "quantity": "5.0000",
+                "unit_price": "857.3800",
+                "amount": "4286.9000"
+              },
+              {
+                "id": 55,
+                "position": 2,
+                "description": "Printer toner cartridge",
+                "quantity": "3.0000",
+                "unit_price": "356.6800",
+                "amount": "1070.0400"
+              },
+              {
+                "id": 56,
+                "position": 3,
+                "description": "Copy paper A4 (box)",
+                "quantity": "12.0000",
+                "unit_price": "358.8500",
+                "amount": "4306.2000"
+              },
+              {
+                "id": 57,
+                "position": 4,
+                "description": "Printer toner cartridge",
+                "quantity": "3.0000",
+                "unit_price": "122.7200",
+                "amount": "368.1600"
+              },
+              {
+                "id": 58,
+                "position": 5,
+                "description": "USB-C docking station",
+                "quantity": "1.0000",
+                "unit_price": "489.5700",
+                "amount": "489.5700"
+              },
+              {
+                "id": 59,
+                "position": 6,
+                "description": "Shipping & handling",
+                "quantity": "1.0000",
+                "unit_price": "774.6400",
+                "amount": "774.6400"
+              },
+              {
+                "id": 60,
+                "position": 7,
+                "description": "Cloud hosting (monthly)",
+                "quantity": "2.0000",
+                "unit_price": "868.0500",
+                "amount": "1736.1000"
+              },
+              {
+                "id": 61,
+                "position": 8,
+                "description": "Shipping & handling",
+                "quantity": "1.0000",
+                "unit_price": "273.4100",
+                "amount": "273.4100"
+              },
+              {
+                "id": 62,
+                "position": 9,
+                "description": "Laptop stand",
+                "quantity": "3.0000",
+                "unit_price": "16.4900",
+                "amount": "49.4700"
+              },
+              {
+                "id": 63,
+                "position": 10,
+                "description": "Laptop stand",
+                "quantity": "3.0000",
+                "unit_price": "502.6200",
+                "amount": "1507.8600"
+              },
+              {
+                "id": 64,
+                "position": 11,
+                "description": "Training workshop",
+                "quantity": "10.0000",
+                "unit_price": "715.9200",
+                "amount": "7159.2000"
+              },
+              {
+                "id": 65,
+                "position": 12,
+                "description": "Software licence - annual",
+                "quantity": "5.0000",
+                "unit_price": "538.9700",
+                "amount": "2694.8500"
+              },
+              {
+                "id": 66,
+                "position": 13,
+                "description": "SSL certificate",
+                "quantity": "1.0000",
+                "unit_price": "658.4100",
+                "amount": "658.4100"
+              },
+              {
+                "id": 67,
+                "position": 14,
+                "description": "Printer toner cartridge",
+                "quantity": "12.0000",
+                "unit_price": "757.7600",
+                "amount": "9093.1200"
+              },
+              {
+                "id": 68,
+                "position": 15,
+                "description": "Printer toner cartridge",
+                "quantity": "2.0000",
+                "unit_price": "129.1600",
+                "amount": "258.3200"
+              },
+              {
+                "id": 69,
+                "position": 16,
+                "description": "Printer toner cartridge",
+                "quantity": "4.0000",
+                "unit_price": "110.8000",
+                "amount": "443.2000"
+              },
+              {
+                "id": 70,
+                "position": 17,
+                "description": "SSL certificate",
+                "quantity": "12.0000",
+                "unit_price": "266.8000",
+                "amount": "3201.6000"
+              },
+              {
+                "id": 71,
+                "position": 18,
+                "description": "Shipping & handling",
+                "quantity": "3.0000",
+                "unit_price": "499.6000",
+                "amount": "1498.8000"
+              },
+              {
+                "id": 72,
+                "position": 19,
+                "description": "Security audit",
+                "quantity": "2.0000",
+                "unit_price": "784.9000",
+                "amount": "1569.8000"
+              },
+              {
+                "id": 73,
+                "position": 20,
+                "description": "Shipping & handling",
+                "quantity": "12.0000",
+                "unit_price": "436.5600",
+                "amount": "5238.7200"
+              },
+              {
+                "id": 74,
+                "position": 21,
+                "description": "Data migration service",
+                "quantity": "10.0000",
+                "unit_price": "249.2600",
+                "amount": "2492.6000"
+              },
+              {
+                "id": 75,
+                "position": 22,
+                "description": "Software licence - annual",
+                "quantity": "2.0000",
+                "unit_price": "520.4400",
+                "amount": "1040.8800"
+              },
+              {
+                "id": 76,
+                "position": 23,
+                "description": "Software licence - annual",
+                "quantity": "12.0000",
+                "unit_price": "255.7400",
+                "amount": "3068.8800"
+              },
+              {
+                "id": 77,
+                "position": 24,
+                "description": "Technical support plan",
+                "quantity": "3.0000",
+                "unit_price": "656.3400",
+                "amount": "1969.0200"
+              },
+              {
+                "id": 78,
+                "position": 25,
+                "description": "USB-C docking station",
+                "quantity": "3.0000",
+                "unit_price": "183.6200",
+                "amount": "550.8600"
+              },
+              {
+                "id": 79,
+                "position": 26,
+                "description": "SSL certificate",
+                "quantity": "3.0000",
+                "unit_price": "416.7400",
+                "amount": "1250.2200"
+              },
+              {
+                "id": 80,
+                "position": 27,
+                "description": "Cloud hosting (monthly)",
+                "quantity": "1.0000",
+                "unit_price": "743.6900",
+                "amount": "743.6900"
+              },
+              {
+                "id": 81,
+                "position": 28,
+                "description": "SSL certificate",
+                "quantity": "3.0000",
+                "unit_price": "726.9700",
+                "amount": "2180.9100"
+              },
+              {
+                "id": 82,
+                "position": 29,
+                "description": "Software licence - annual",
+                "quantity": "12.0000",
+                "unit_price": "310.2700",
+                "amount": "3723.2400"
+              },
+              {
+                "id": 83,
+                "position": 30,
+                "description": "Copy paper A4 (box)",
+                "quantity": "1.0000",
+                "unit_price": "211.5000",
+                "amount": "211.5000"
+              },
+              {
+                "id": 84,
+                "position": 31,
+                "description": "Network switch 24-port",
+                "quantity": "5.0000",
+                "unit_price": "651.9800",
+                "amount": "3259.9000"
+              },
+              {
+                "id": 85,
+                "position": 32,
+                "description": "Printer toner cartridge",
+                "quantity": "3.0000",
+                "unit_price": "855.4500",
+                "amount": "2566.3500"
+              },
+              {
+                "id": 86,
+                "position": 33,
+                "description": "Copy paper A4 (box)",
+                "quantity": "4.0000",
+                "unit_price": "685.2800",
+                "amount": "2741.1200"
+              },
+              {
+                "id": 87,
+                "position": 34,
+                "description": "Training workshop",
+                "quantity": "1.0000",
+                "unit_price": "329.7300",
+                "amount": "329.7300"
+              },
+              {
+                "id": 88,
+                "position": 35,
+                "description": "Data migration service",
+                "quantity": "5.0000",
+                "unit_price": "567.3000",
+                "amount": "2836.5000"
+              },
+              {
+                "id": 89,
+                "position": 36,
+                "description": "USB-C docking station",
+                "quantity": "12.0000",
+                "unit_price": "450.5900",
+                "amount": "5407.0800"
+              },
+              {
+                "id": 90,
+                "position": 37,
+                "description": "Copy paper A4 (box)",
+                "quantity": "4.0000",
+                "unit_price": "477.5900",
+                "amount": "1910.3600"
+              },
+              {
+                "id": 91,
+                "position": 38,
+                "description": "Data migration service",
+                "quantity": "12.0000",
+                "unit_price": "38.7000",
+                "amount": "464.4000"
+              },
+              {
+                "id": 92,
+                "position": 39,
+                "description": "Network switch 24-port",
+                "quantity": "10.0000",
+                "unit_price": "402.0900",
+                "amount": "4020.9000"
+              },
+              {
+                "id": 93,
+                "position": 40,
+                "description": "Shipping & handling",
+                "quantity": "4.0000",
+                "unit_price": "682.1000",
+                "amount": "2728.4000"
+              },
+              {
+                "id": 94,
+                "position": 41,
+                "description": "Training workshop",
+                "quantity": "4.0000",
+                "unit_price": "638.1900",
+                "amount": "2552.7600"
+              },
+              {
+                "id": 95,
+                "position": 42,
+                "description": "Copy paper A4 (box)",
+                "quantity": "1.0000",
+                "unit_price": "277.5800",
+                "amount": "277.5800"
+              },
+              {
+                "id": 96,
+                "position": 43,
+                "description": "Printer toner cartridge",
+                "quantity": "3.0000",
+                "unit_price": "453.3800",
+                "amount": "1360.1400"
+              },
+              {
+                "id": 97,
+                "position": 44,
+                "description": "Managed database instance",
+                "quantity": "12.0000",
+                "unit_price": "654.0100",
+                "amount": "7848.1200"
+              },
+              {
+                "id": 98,
+                "position": 45,
+                "description": "Managed database instance",
+                "quantity": "1.0000",
+                "unit_price": "276.5400",
+                "amount": "276.5400"
+              },
+              {
+                "id": 99,
+                "position": 46,
+                "description": "Training workshop",
+                "quantity": "12.0000",
+                "unit_price": "165.1000",
+                "amount": "1981.2000"
+              },
+              {
+                "id": 100,
+                "position": 47,
+                "description": "Office chairs",
+                "quantity": "10.0000",
+                "unit_price": "292.9700",
+                "amount": "2929.7000"
+              },
+              {
+                "id": 101,
+                "position": 48,
+                "description": "Security audit",
+                "quantity": "1.0000",
+                "unit_price": "240.2600",
+                "amount": "240.2600"
+              },
+              {
+                "id": 102,
+                "position": 49,
+                "description": "Software licence - annual",
+                "quantity": "12.0000",
+                "unit_price": "266.0800",
+                "amount": "3192.9600"
+              },
+              {
+                "id": 103,
+                "position": 50,
+                "description": "Network switch 24-port",
+                "quantity": "2.0000",
+                "unit_price": "472.4900",
+                "amount": "944.9800"
+              },
+              {
+                "id": 104,
+                "position": 51,
+                "description": "Printer toner cartridge",
+                "quantity": "1.0000",
+                "unit_price": "85.2600",
+                "amount": "85.2600"
+              },
+              {
+                "id": 105,
+                "position": 52,
+                "description": "Data migration service",
+                "quantity": "2.0000",
+                "unit_price": "794.3000",
+                "amount": "1588.6000"
+              },
+              {
+                "id": 106,
+                "position": 53,
+                "description": "Laptop stand",
+                "quantity": "12.0000",
+                "unit_price": "895.5700",
+                "amount": "10746.8400"
+              },
+              {
+                "id": 107,
+                "position": 54,
+                "description": "Technical support plan",
+                "quantity": "2.0000",
+                "unit_price": "807.3600",
+                "amount": "1614.7200"
+              },
+              {
+                "id": 108,
+                "position": 55,
+                "description": "SSL certificate",
+                "quantity": "3.0000",
+                "unit_price": "706.9400",
+                "amount": "2120.8200"
+              },
+              {
+                "id": 109,
+                "position": 56,
+                "description": "Managed database instance",
+                "quantity": "3.0000",
+                "unit_price": "631.0600",
+                "amount": "1893.1800"
+              },
+              {
+                "id": 110,
+                "position": 57,
+                "description": "Network switch 24-port",
+                "quantity": "1.0000",
+                "unit_price": "871.7700",
+                "amount": "871.7700"
+              },
+              {
+                "id": 111,
+                "position": 58,
+                "description": "Software licence - annual",
+                "quantity": "10.0000",
+                "unit_price": "99.5200",
+                "amount": "995.2000"
+              },
+              {
+                "id": 112,
+                "position": 59,
+                "description": "Laptop stand",
+                "quantity": "5.0000",
+                "unit_price": "843.1600",
+                "amount": "4215.8000"
+              },
+              {
+                "id": 113,
+                "position": 60,
+                "description": "Software licence - annual",
+                "quantity": "12.0000",
+                "unit_price": "424.9300",
+                "amount": "5099.1600"
+              }
+            ]
+          }
+        ],
+        "truth": [
+          {
+            "invoice_number": "IN-2025-4325",
+            "invoice_date": "2025-07-30",
+            "supplier_name": "Sullivan, White and Rangel",
+            "customer_name": "Jackson Group",
+            "subtotal": "141010.50",
+            "tax": "7050.53",
+            "total": "148061.03",
+            "currency": "EUR",
+            "line_items": [
+              {
+                "description": "Data migration service",
+                "quantity": "5.00",
+                "unit_price": "857.38",
+                "amount": "4286.90"
+              },
+              {
+                "description": "Printer toner cartridge",
+                "quantity": "3.00",
+                "unit_price": "356.68",
+                "amount": "1070.04"
+              },
+              {
+                "description": "Copy paper A4 (box)",
+                "quantity": "12.00",
+                "unit_price": "358.85",
+                "amount": "4306.20"
+              },
+              {
+                "description": "Printer toner cartridge",
+                "quantity": "3.00",
+                "unit_price": "122.72",
+                "amount": "368.16"
+              },
+              {
+                "description": "USB-C docking station",
+                "quantity": "1.00",
+                "unit_price": "489.57",
+                "amount": "489.57"
+              },
+              {
+                "description": "Shipping & handling",
+                "quantity": "1.00",
+                "unit_price": "774.64",
+                "amount": "774.64"
+              },
+              {
+                "description": "Cloud hosting (monthly)",
+                "quantity": "2.00",
+                "unit_price": "868.05",
+                "amount": "1736.10"
+              },
+              {
+                "description": "Shipping & handling",
+                "quantity": "1.00",
+                "unit_price": "273.41",
+                "amount": "273.41"
+              },
+              {
+                "description": "Laptop stand",
+                "quantity": "3.00",
+                "unit_price": "16.49",
+                "amount": "49.47"
+              },
+              {
+                "description": "Laptop stand",
+                "quantity": "3.00",
+                "unit_price": "502.62",
+                "amount": "1507.86"
+              },
+              {
+                "description": "Training workshop",
+                "quantity": "10.00",
+                "unit_price": "715.92",
+                "amount": "7159.20"
+              },
+              {
+                "description": "Software licence - annual",
+                "quantity": "5.00",
+                "unit_price": "538.97",
+                "amount": "2694.85"
+              },
+              {
+                "description": "SSL certificate",
+                "quantity": "1.00",
+                "unit_price": "658.41",
+                "amount": "658.41"
+              },
+              {
+                "description": "Printer toner cartridge",
+                "quantity": "12.00",
+                "unit_price": "757.76",
+                "amount": "9093.12"
+              },
+              {
+                "description": "Printer toner cartridge",
+                "quantity": "2.00",
+                "unit_price": "129.16",
+                "amount": "258.32"
+              },
+              {
+                "description": "Printer toner cartridge",
+                "quantity": "4.00",
+                "unit_price": "110.80",
+                "amount": "443.20"
+              },
+              {
+                "description": "SSL certificate",
+                "quantity": "12.00",
+                "unit_price": "266.80",
+                "amount": "3201.60"
+              },
+              {
+                "description": "Shipping & handling",
+                "quantity": "3.00",
+                "unit_price": "499.60",
+                "amount": "1498.80"
+              },
+              {
+                "description": "Security audit",
+                "quantity": "2.00",
+                "unit_price": "784.90",
+                "amount": "1569.80"
+              },
+              {
+                "description": "Shipping & handling",
+                "quantity": "12.00",
+                "unit_price": "436.56",
+                "amount": "5238.72"
+              },
+              {
+                "description": "Data migration service",
+                "quantity": "10.00",
+                "unit_price": "249.26",
+                "amount": "2492.60"
+              },
+              {
+                "description": "Software licence - annual",
+                "quantity": "2.00",
+                "unit_price": "520.44",
+                "amount": "1040.88"
+              },
+              {
+                "description": "Software licence - annual",
+                "quantity": "12.00",
+                "unit_price": "255.74",
+                "amount": "3068.88"
+              },
+              {
+                "description": "Technical support plan",
+                "quantity": "3.00",
+                "unit_price": "656.34",
+                "amount": "1969.02"
+              },
+              {
+                "description": "USB-C docking station",
+                "quantity": "3.00",
+                "unit_price": "183.62",
+                "amount": "550.86"
+              },
+              {
+                "description": "SSL certificate",
+                "quantity": "3.00",
+                "unit_price": "416.74",
+                "amount": "1250.22"
+              },
+              {
+                "description": "Cloud hosting (monthly)",
+                "quantity": "1.00",
+                "unit_price": "743.69",
+                "amount": "743.69"
+              },
+              {
+                "description": "SSL certificate",
+                "quantity": "3.00",
+                "unit_price": "726.97",
+                "amount": "2180.91"
+              },
+              {
+                "description": "Software licence - annual",
+                "quantity": "12.00",
+                "unit_price": "310.27",
+                "amount": "3723.24"
+              },
+              {
+                "description": "Copy paper A4 (box)",
+                "quantity": "1.00",
+                "unit_price": "211.50",
+                "amount": "211.50"
+              },
+              {
+                "description": "Network switch 24-port",
+                "quantity": "5.00",
+                "unit_price": "651.98",
+                "amount": "3259.90"
+              },
+              {
+                "description": "Printer toner cartridge",
+                "quantity": "3.00",
+                "unit_price": "855.45",
+                "amount": "2566.35"
+              },
+              {
+                "description": "Copy paper A4 (box)",
+                "quantity": "4.00",
+                "unit_price": "685.28",
+                "amount": "2741.12"
+              },
+              {
+                "description": "Training workshop",
+                "quantity": "1.00",
+                "unit_price": "329.73",
+                "amount": "329.73"
+              },
+              {
+                "description": "Data migration service",
+                "quantity": "5.00",
+                "unit_price": "567.30",
+                "amount": "2836.50"
+              },
+              {
+                "description": "USB-C docking station",
+                "quantity": "12.00",
+                "unit_price": "450.59",
+                "amount": "5407.08"
+              },
+              {
+                "description": "Copy paper A4 (box)",
+                "quantity": "4.00",
+                "unit_price": "477.59",
+                "amount": "1910.36"
+              },
+              {
+                "description": "Data migration service",
+                "quantity": "12.00",
+                "unit_price": "38.70",
+                "amount": "464.40"
+              },
+              {
+                "description": "Network switch 24-port",
+                "quantity": "10.00",
+                "unit_price": "402.09",
+                "amount": "4020.90"
+              },
+              {
+                "description": "Shipping & handling",
+                "quantity": "4.00",
+                "unit_price": "682.10",
+                "amount": "2728.40"
+              },
+              {
+                "description": "Training workshop",
+                "quantity": "4.00",
+                "unit_price": "638.19",
+                "amount": "2552.76"
+              },
+              {
+                "description": "Copy paper A4 (box)",
+                "quantity": "1.00",
+                "unit_price": "277.58",
+                "amount": "277.58"
+              },
+              {
+                "description": "Printer toner cartridge",
+                "quantity": "3.00",
+                "unit_price": "453.38",
+                "amount": "1360.14"
+              },
+              {
+                "description": "Managed database instance",
+                "quantity": "12.00",
+                "unit_price": "654.01",
+                "amount": "7848.12"
+              },
+              {
+                "description": "Managed database instance",
+                "quantity": "1.00",
+                "unit_price": "276.54",
+                "amount": "276.54"
+              },
+              {
+                "description": "Training workshop",
+                "quantity": "12.00",
+                "unit_price": "165.10",
+                "amount": "1981.20"
+              },
+              {
+                "description": "Office chairs",
+                "quantity": "10.00",
+                "unit_price": "292.97",
+                "amount": "2929.70"
+              },
+              {
+                "description": "Security audit",
+                "quantity": "1.00",
+                "unit_price": "240.26",
+                "amount": "240.26"
+              },
+              {
+                "description": "Software licence - annual",
+                "quantity": "12.00",
+                "unit_price": "266.08",
+                "amount": "3192.96"
+              },
+              {
+                "description": "Network switch 24-port",
+                "quantity": "2.00",
+                "unit_price": "472.49",
+                "amount": "944.98"
+              },
+              {
+                "description": "Printer toner cartridge",
+                "quantity": "1.00",
+                "unit_price": "85.26",
+                "amount": "85.26"
+              },
+              {
+                "description": "Data migration service",
+                "quantity": "2.00",
+                "unit_price": "794.30",
+                "amount": "1588.60"
+              },
+              {
+                "description": "Laptop stand",
+                "quantity": "12.00",
+                "unit_price": "895.57",
+                "amount": "10746.84"
+              },
+              {
+                "description": "Technical support plan",
+                "quantity": "2.00",
+                "unit_price": "807.36",
+                "amount": "1614.72"
+              },
+              {
+                "description": "SSL certificate",
+                "quantity": "3.00",
+                "unit_price": "706.94",
+                "amount": "2120.82"
+              },
+              {
+                "description": "Managed database instance",
+                "quantity": "3.00",
+                "unit_price": "631.06",
+                "amount": "1893.18"
+              },
+              {
+                "description": "Network switch 24-port",
+                "quantity": "1.00",
+                "unit_price": "871.77",
+                "amount": "871.77"
+              },
+              {
+                "description": "Software licence - annual",
+                "quantity": "10.00",
+                "unit_price": "99.52",
+                "amount": "995.20"
+              },
+              {
+                "description": "Laptop stand",
+                "quantity": "5.00",
+                "unit_price": "843.16",
+                "amount": "4215.80"
+              },
+              {
+                "description": "Software licence - annual",
+                "quantity": "12.00",
+                "unit_price": "424.93",
+                "amount": "5099.16"
+              }
+            ]
+          }
+        ],
+        "expect_review": false,
+        "expect_rules": [],
+        "expect_duplicate": false
+      },
+      {
+        "file": "scanned_good.pdf",
+        "category": "scanned_pdf",
+        "expect": "processed",
+        "notes": "good scan",
+        "outcome": "failed",
+        "error": "OCR engine (tesseract) is not installed on the worker; scanned pages cannot be read.",
+        "processing_ms": null,
+        "pages": 0,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [],
+        "methods": [],
+        "invoices": [],
+        "truth": [
+          {
+            "invoice_number": "IN-2024-49570",
+            "invoice_date": "2024-10-23",
+            "supplier_name": "Cox and Sons",
+            "customer_name": "Koch-Alvarez",
+            "subtotal": "5202.13",
+            "tax": "1040.43",
+            "total": "6242.56",
+            "currency": "GBP",
+            "line_items": [
+              {
+                "description": "Laptop stand",
+                "quantity": "4.00",
+                "unit_price": "423.57",
+                "amount": "1694.28"
+              },
+              {
+                "description": "Office chairs",
+                "quantity": "2.00",
+                "unit_price": "302.85",
+                "amount": "605.70"
+              },
+              {
+                "description": "Copy paper A4 (box)",
+                "quantity": "5.00",
+                "unit_price": "580.43",
+                "amount": "2902.15"
+              }
+            ]
+          }
+        ],
+        "expect_review": false,
+        "expect_rules": [],
+        "expect_duplicate": false
+      },
+      {
+        "file": "scanned_fair.pdf",
+        "category": "scanned_pdf",
+        "expect": "processed",
+        "notes": "fair scan",
+        "outcome": "failed",
+        "error": "OCR engine (tesseract) is not installed on the worker; scanned pages cannot be read.",
+        "processing_ms": null,
+        "pages": 0,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [],
+        "methods": [],
+        "invoices": [],
+        "truth": [
+          {
+            "invoice_number": "INV-2024-93174",
+            "invoice_date": "2024-08-08",
+            "supplier_name": "Young, Juarez and Martinez",
+            "customer_name": "Bishop-Mathews",
+            "subtotal": "8006.66",
+            "tax": "800.67",
+            "total": "8807.33",
+            "currency": "EUR",
+            "line_items": [
+              {
+                "description": "Copy paper A4 (box)",
+                "quantity": "2.00",
+                "unit_price": "48.83",
+                "amount": "97.66"
+              },
+              {
+                "description": "Printer toner cartridge",
+                "quantity": "5.00",
+                "unit_price": "784.88",
+                "amount": "3924.40"
+              },
+              {
+                "description": "USB-C docking station",
+                "quantity": "2.00",
+                "unit_price": "793.48",
+                "amount": "1586.96"
+              },
+              {
+                "description": "Laptop stand",
+                "quantity": "4.00",
+                "unit_price": "599.41",
+                "amount": "2397.64"
+              }
+            ]
+          }
+        ],
+        "expect_review": false,
+        "expect_rules": [],
+        "expect_duplicate": false
+      },
+      {
+        "file": "scanned_poor.pdf",
+        "category": "scanned_pdf",
+        "expect": "processed",
+        "notes": "poor scan",
+        "outcome": "failed",
+        "error": "OCR engine (tesseract) is not installed on the worker; scanned pages cannot be read.",
+        "processing_ms": null,
+        "pages": 0,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [],
+        "methods": [],
+        "invoices": [],
+        "truth": [
+          {
+            "invoice_number": "INV-2024-77806",
+            "invoice_date": "2024-01-22",
+            "supplier_name": "Green, Baker and Freeman",
+            "customer_name": "Smith, Phillips and Nelson",
+            "subtotal": "2242.84",
+            "tax": "448.57",
+            "total": "2691.41",
+            "currency": "EUR",
+            "line_items": [
+              {
+                "description": "Shipping & handling",
+                "quantity": "12.00",
+                "unit_price": "70.11",
+                "amount": "841.32"
+              },
+              {
+                "description": "Printer toner cartridge",
+                "quantity": "2.00",
+                "unit_price": "700.76",
+                "amount": "1401.52"
+              }
+            ]
+          }
+        ],
+        "expect_review": false,
+        "expect_rules": [],
+        "expect_duplicate": false
+      },
+      {
+        "file": "photo_good.png",
+        "category": "image",
+        "expect": "processed",
+        "notes": "",
+        "outcome": "failed",
+        "error": "OCR engine (tesseract) is not installed on the worker; scanned pages cannot be read.",
+        "processing_ms": null,
+        "pages": 0,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [],
+        "methods": [],
+        "invoices": [],
+        "truth": [
+          {
+            "invoice_number": "SI-2024-41249",
+            "invoice_date": "2024-02-19",
+            "supplier_name": "Ramirez, Brooks and Hudson",
+            "customer_name": "Anderson Inc",
+            "subtotal": "15796.06",
+            "tax": "1579.61",
+            "total": "17375.67",
+            "currency": "EUR",
+            "line_items": [
+              {
+                "description": "Copy paper A4 (box)",
+                "quantity": "10.00",
+                "unit_price": "431.17",
+                "amount": "4311.70"
+              },
+              {
+                "description": "Technical support plan",
+                "quantity": "12.00",
+                "unit_price": "151.52",
+                "amount": "1818.24"
+              },
+              {
+                "description": "Data migration service",
+                "quantity": "12.00",
+                "unit_price": "805.51",
+                "amount": "9666.12"
+              }
+            ]
+          }
+        ],
+        "expect_review": false,
+        "expect_rules": [],
+        "expect_duplicate": false
+      },
+      {
+        "file": "photo_fair.png",
+        "category": "image",
+        "expect": "processed",
+        "notes": "",
+        "outcome": "failed",
+        "error": "OCR engine (tesseract) is not installed on the worker; scanned pages cannot be read.",
+        "processing_ms": null,
+        "pages": 0,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [],
+        "methods": [],
+        "invoices": [],
+        "truth": [
+          {
+            "invoice_number": "SI-2024-12759",
+            "invoice_date": "2024-01-14",
+            "supplier_name": "Lewis-Curry",
+            "customer_name": "Thompson, Webb and Nelson",
+            "subtotal": "7762.14",
+            "tax": "776.21",
+            "total": "8538.35",
+            "currency": "USD",
+            "line_items": [
+              {
+                "description": "Technical support plan",
+                "quantity": "1.00",
+                "unit_price": "127.40",
+                "amount": "127.40"
+              },
+              {
+                "description": "Security audit",
+                "quantity": "2.00",
+                "unit_price": "610.73",
+                "amount": "1221.46"
+              },
+              {
+                "description": "Data migration service",
+                "quantity": "12.00",
+                "unit_price": "534.44",
+                "amount": "6413.28"
+              }
+            ]
+          }
+        ],
+        "expect_review": false,
+        "expect_rules": [],
+        "expect_duplicate": false
+      },
+      {
+        "file": "receipt_good.jpg",
+        "category": "image",
+        "expect": "processed",
+        "notes": "",
+        "outcome": "failed",
+        "error": "OCR engine (tesseract) is not installed on the worker; scanned pages cannot be read.",
+        "processing_ms": null,
+        "pages": 0,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [],
+        "methods": [],
+        "invoices": [],
+        "truth": [
+          {
+            "invoice_number": "BILL-2025-19833",
+            "invoice_date": "2025-06-21",
+            "supplier_name": "Anderson and Sons",
+            "customer_name": "Cherry, Smith and Smith",
+            "subtotal": "1829.31",
+            "tax": "137.20",
+            "total": "1966.51",
+            "currency": "GBP",
+            "line_items": [
+              {
+                "description": "Data migration service",
+                "quantity": "3.00",
+                "unit_price": "316.17",
+                "amount": "948.51"
+              },
+              {
+                "description": "Consulting hours",
+                "quantity": "2.00",
+                "unit_price": "440.40",
+                "amount": "880.80"
+              }
+            ]
+          }
+        ],
+        "expect_review": false,
+        "expect_rules": [],
+        "expect_duplicate": false
+      },
+      {
+        "file": "receipt_poor.jpg",
+        "category": "image",
+        "expect": "processed",
+        "notes": "",
+        "outcome": "failed",
+        "error": "OCR engine (tesseract) is not installed on the worker; scanned pages cannot be read.",
+        "processing_ms": null,
+        "pages": 0,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [],
+        "methods": [],
+        "invoices": [],
+        "truth": [
+          {
+            "invoice_number": "IN-2024-7249",
+            "invoice_date": "2024-07-17",
+            "supplier_name": "Miller-Wallace",
+            "customer_name": "Brandt Inc",
+            "subtotal": "463.09",
+            "tax": "23.15",
+            "total": "486.24",
+            "currency": "GBP",
+            "line_items": [
+              {
+                "description": "Training workshop",
+                "quantity": "5.00",
+                "unit_price": "17.28",
+                "amount": "86.40"
+              },
+              {
+                "description": "Cloud hosting (monthly)",
+                "quantity": "1.00",
+                "unit_price": "376.69",
+                "amount": "376.69"
+              }
+            ]
+          }
+        ],
+        "expect_review": false,
+        "expect_rules": [],
+        "expect_duplicate": false
+      },
+      {
+        "file": "fax_batch.tiff",
+        "category": "image",
+        "expect": "processed",
+        "notes": "2-page TIFF",
+        "outcome": "failed",
+        "error": "OCR engine (tesseract) is not installed on the worker; scanned pages cannot be read.",
+        "processing_ms": null,
+        "pages": 0,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [],
+        "methods": [],
+        "invoices": [],
+        "truth": [
+          {
+            "invoice_number": "BILL-2024-90295",
+            "invoice_date": "2024-12-14",
+            "supplier_name": "Yang, Smith and Marquez",
+            "customer_name": "Smith Inc",
+            "subtotal": "4354.89",
+            "tax": "435.49",
+            "total": "4790.38",
+            "currency": "USD",
+            "line_items": [
+              {
+                "description": "Consulting hours",
+                "quantity": "3.00",
+                "unit_price": "631.23",
+                "amount": "1893.69"
+              },
+              {
+                "description": "Copy paper A4 (box)",
+                "quantity": "5.00",
+                "unit_price": "492.24",
+                "amount": "2461.20"
+              }
+            ]
+          },
+          {
+            "invoice_number": "INV-2024-41217",
+            "invoice_date": "2024-03-23",
+            "supplier_name": "Spencer Ltd",
+            "customer_name": "Hansen Group",
+            "subtotal": "3657.66",
+            "tax": "731.53",
+            "total": "4389.19",
+            "currency": "EUR",
+            "line_items": [
+              {
+                "description": "Copy paper A4 (box)",
+                "quantity": "4.00",
+                "unit_price": "372.60",
+                "amount": "1490.40"
+              },
+              {
+                "description": "Copy paper A4 (box)",
+                "quantity": "3.00",
+                "unit_price": "722.42",
+                "amount": "2167.26"
+              }
+            ]
+          }
+        ],
+        "expect_review": false,
+        "expect_rules": [],
+        "expect_duplicate": false
+      },
+      {
+        "file": "ap_export.xlsx",
+        "category": "spreadsheet",
+        "expect": "processed",
+        "notes": "2 sheets, title rows above header",
+        "outcome": "completed",
+        "error": "",
+        "processing_ms": 1359,
+        "pages": 2,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [],
+        "methods": [
+          "column_mapping"
+        ],
+        "invoices": [
+          {
+            "invoice_number": "INV-2025-56310",
+            "invoice_date": "2025-03-15",
+            "supplier_name": "White, Phillips and Hensley",
+            "customer_name": "White, Roberts and Kennedy",
+            "subtotal": "9643.8400",
+            "tax": "723.2900",
+            "total": "10367.1300",
+            "currency": "USD",
+            "review_status": "auto_approved",
+            "overall_confidence": 0.95,
+            "method": "column_mapping",
+            "line_items": [
+              {
+                "id": 114,
+                "position": 1,
+                "description": "USB-C docking station",
+                "quantity": "2.0000",
+                "unit_price": "674.6100",
+                "amount": "1349.2200"
+              },
+              {
+                "id": 115,
+                "position": 2,
+                "description": "Software licence - annual",
+                "quantity": "12.0000",
+                "unit_price": "259.1600",
+                "amount": "3109.9200"
+              },
+              {
+                "id": 116,
+                "position": 3,
+                "description": "Consulting hours",
+                "quantity": "10.0000",
+                "unit_price": "518.4700",
+                "amount": "5184.7000"
+              }
+            ]
+          },
+          {
+            "invoice_number": "IN-2024-84389",
+            "invoice_date": "2024-08-08",
+            "supplier_name": "Arnold LLC",
+            "customer_name": "Hernandez, Wagner and Dudley",
+            "subtotal": "23485.9100",
+            "tax": "4697.1800",
+            "total": "28183.0900",
+            "currency": "USD",
+            "review_status": "auto_approved",
+            "overall_confidence": 0.95,
+            "method": "column_mapping",
+            "line_items": [
+              {
+                "id": 117,
+                "position": 1,
+                "description": "Laptop stand",
+                "quantity": "10.0000",
+                "unit_price": "315.4700",
+                "amount": "3154.7000"
+              },
+              {
+                "id": 118,
+                "position": 2,
+                "description": "Network switch 24-port",
+                "quantity": "12.0000",
+                "unit_price": "775.7800",
+                "amount": "9309.3600"
+              },
+              {
+                "id": 119,
+                "position": 3,
+                "description": "Consulting hours",
+                "quantity": "12.0000",
+                "unit_price": "764.8200",
+                "amount": "9177.8400"
+              },
+              {
+                "id": 120,
+                "position": 4,
+                "description": "Data migration service",
+                "quantity": "3.0000",
+                "unit_price": "614.6700",
+                "amount": "1844.0100"
+              }
+            ]
+          },
+          {
+            "invoice_number": "BILL-2025-16873",
+            "invoice_date": "2025-05-19",
+            "supplier_name": "Obrien Group",
+            "customer_name": "Edwards-Blackburn",
+            "subtotal": "4331.4600",
+            "tax": "216.5700",
+            "total": "4548.0300",
+            "currency": "GBP",
+            "review_status": "auto_approved",
+            "overall_confidence": 0.95,
+            "method": "column_mapping",
+            "line_items": [
+              {
+                "id": 121,
+                "position": 1,
+                "description": "Cloud hosting (monthly)",
+                "quantity": "3.0000",
+                "unit_price": "728.8000",
+                "amount": "2186.4000"
+              },
+              {
+                "id": 122,
+                "position": 2,
+                "description": "Data migration service",
+                "quantity": "1.0000",
+                "unit_price": "312.0800",
+                "amount": "312.0800"
+              },
+              {
+                "id": 123,
+                "position": 3,
+                "description": "USB-C docking station",
+                "quantity": "4.0000",
+                "unit_price": "160.9200",
+                "amount": "643.6800"
+              },
+              {
+                "id": 124,
+                "position": 4,
+                "description": "Network switch 24-port",
+                "quantity": "10.0000",
+                "unit_price": "118.9300",
+                "amount": "1189.3000"
+              }
+            ]
+          },
+          {
+            "invoice_number": "SI-2025-95823",
+            "invoice_date": "2025-10-24",
+            "supplier_name": "Nelson-Jenkins",
+            "customer_name": "Andrews and Sons",
+            "subtotal": "8632.5000",
+            "tax": "431.6300",
+            "total": "9064.1300",
+            "currency": "EUR",
+            "review_status": "auto_approved",
+            "overall_confidence": 0.95,
+            "method": "column_mapping",
+            "line_items": [
+              {
+                "id": 125,
+                "position": 1,
+                "description": "Managed database instance",
+                "quantity": "10.0000",
+                "unit_price": "863.2500",
+                "amount": "8632.5000"
+              }
+            ]
+          },
+          {
+            "invoice_number": "SI-2025-69155",
+            "invoice_date": "2025-01-11",
+            "supplier_name": "Ramirez-Harris",
+            "customer_name": "Walker, Davenport and Campbell",
+            "subtotal": "1396.6000",
+            "tax": "139.6600",
+            "total": "1536.2600",
+            "currency": "GBP",
+            "review_status": "auto_approved",
+            "overall_confidence": 0.95,
+            "method": "column_mapping",
+            "line_items": []
+          },
+          {
+            "invoice_number": "BILL-2025-27467",
+            "invoice_date": "2025-01-03",
+            "supplier_name": "Wilson LLC",
+            "customer_name": "Young, Ramirez and Pearson",
+            "subtotal": "17643.2700",
+            "tax": "882.1600",
+            "total": "18525.4300",
+            "currency": "GBP",
+            "review_status": "auto_approved",
+            "overall_confidence": 0.95,
+            "method": "column_mapping",
+            "line_items": []
+          },
+          {
+            "invoice_number": "INV-2024-85743",
+            "invoice_date": "2024-12-21",
+            "supplier_name": "Ruiz, Miller and Perez",
+            "customer_name": "Harris and Sons",
+            "subtotal": "11442.9800",
+            "tax": "858.2200",
+            "total": "12301.2000",
+            "currency": "USD",
+            "review_status": "auto_approved",
+            "overall_confidence": 0.95,
+            "method": "column_mapping",
+            "line_items": []
+          },
+          {
+            "invoice_number": "INV-2025-96814",
+            "invoice_date": "2025-05-20",
+            "supplier_name": "Leonard-Morgan",
+            "customer_name": "Jones LLC",
+            "subtotal": "13827.6200",
+            "tax": "2765.5200",
+            "total": "16593.1400",
+            "currency": "USD",
+            "review_status": "auto_approved",
+            "overall_confidence": 0.95,
+            "method": "column_mapping",
+            "line_items": []
+          },
+          {
+            "invoice_number": "SI-2024-28031",
+            "invoice_date": "2024-12-15",
+            "supplier_name": "Randall, Anthony and Bowen",
+            "customer_name": "Hess-Dodson",
+            "subtotal": "10824.0400",
+            "tax": "2164.8100",
+            "total": "12988.8500",
+            "currency": "EUR",
+            "review_status": "auto_approved",
+            "overall_confidence": 0.95,
+            "method": "column_mapping",
+            "line_items": []
+          }
+        ],
+        "truth": [
+          {
+            "invoice_number": "INV-2025-56310",
+            "invoice_date": "2025-03-15",
+            "supplier_name": "White, Phillips and Hensley",
+            "customer_name": "White, Roberts and Kennedy",
+            "subtotal": "9643.84",
+            "tax": "723.29",
+            "total": "10367.13",
+            "currency": "USD",
+            "line_items": [
+              {
+                "description": "USB-C docking station",
+                "quantity": "2.00",
+                "unit_price": "674.61",
+                "amount": "1349.22"
+              },
+              {
+                "description": "Software licence - annual",
+                "quantity": "12.00",
+                "unit_price": "259.16",
+                "amount": "3109.92"
+              },
+              {
+                "description": "Consulting hours",
+                "quantity": "10.00",
+                "unit_price": "518.47",
+                "amount": "5184.70"
+              }
+            ]
+          },
+          {
+            "invoice_number": "IN-2024-84389",
+            "invoice_date": "2024-08-08",
+            "supplier_name": "Arnold LLC",
+            "customer_name": "Hernandez, Wagner and Dudley",
+            "subtotal": "23485.91",
+            "tax": "4697.18",
+            "total": "28183.09",
+            "currency": "USD",
+            "line_items": [
+              {
+                "description": "Laptop stand",
+                "quantity": "10.00",
+                "unit_price": "315.47",
+                "amount": "3154.70"
+              },
+              {
+                "description": "Network switch 24-port",
+                "quantity": "12.00",
+                "unit_price": "775.78",
+                "amount": "9309.36"
+              },
+              {
+                "description": "Consulting hours",
+                "quantity": "12.00",
+                "unit_price": "764.82",
+                "amount": "9177.84"
+              },
+              {
+                "description": "Data migration service",
+                "quantity": "3.00",
+                "unit_price": "614.67",
+                "amount": "1844.01"
+              }
+            ]
+          },
+          {
+            "invoice_number": "BILL-2025-16873",
+            "invoice_date": "2025-05-19",
+            "supplier_name": "Obrien Group",
+            "customer_name": "Edwards-Blackburn",
+            "subtotal": "4331.46",
+            "tax": "216.57",
+            "total": "4548.03",
+            "currency": "GBP",
+            "line_items": [
+              {
+                "description": "Cloud hosting (monthly)",
+                "quantity": "3.00",
+                "unit_price": "728.80",
+                "amount": "2186.40"
+              },
+              {
+                "description": "Data migration service",
+                "quantity": "1.00",
+                "unit_price": "312.08",
+                "amount": "312.08"
+              },
+              {
+                "description": "USB-C docking station",
+                "quantity": "4.00",
+                "unit_price": "160.92",
+                "amount": "643.68"
+              },
+              {
+                "description": "Network switch 24-port",
+                "quantity": "10.00",
+                "unit_price": "118.93",
+                "amount": "1189.30"
+              }
+            ]
+          },
+          {
+            "invoice_number": "SI-2025-95823",
+            "invoice_date": "2025-10-24",
+            "supplier_name": "Nelson-Jenkins",
+            "customer_name": "Andrews and Sons",
+            "subtotal": "8632.50",
+            "tax": "431.63",
+            "total": "9064.13",
+            "currency": "EUR",
+            "line_items": [
+              {
+                "description": "Managed database instance",
+                "quantity": "10.00",
+                "unit_price": "863.25",
+                "amount": "8632.50"
+              }
+            ]
+          },
+          {
+            "invoice_number": "SI-2025-69155",
+            "invoice_date": "2025-01-11",
+            "supplier_name": "Ramirez-Harris",
+            "customer_name": "Walker, Davenport and Campbell",
+            "subtotal": "1396.60",
+            "tax": "139.66",
+            "total": "1536.26",
+            "currency": "GBP",
+            "line_items": []
+          },
+          {
+            "invoice_number": "BILL-2025-27467",
+            "invoice_date": "2025-01-03",
+            "supplier_name": "Wilson LLC",
+            "customer_name": "Young, Ramirez and Pearson",
+            "subtotal": "17643.27",
+            "tax": "882.16",
+            "total": "18525.43",
+            "currency": "GBP",
+            "line_items": []
+          },
+          {
+            "invoice_number": "INV-2024-85743",
+            "invoice_date": "2024-12-21",
+            "supplier_name": "Ruiz, Miller and Perez",
+            "customer_name": "Harris and Sons",
+            "subtotal": "11442.98",
+            "tax": "858.22",
+            "total": "12301.20",
+            "currency": "USD",
+            "line_items": []
+          },
+          {
+            "invoice_number": "INV-2025-96814",
+            "invoice_date": "2025-05-20",
+            "supplier_name": "Leonard-Morgan",
+            "customer_name": "Jones LLC",
+            "subtotal": "13827.62",
+            "tax": "2765.52",
+            "total": "16593.14",
+            "currency": "USD",
+            "line_items": []
+          },
+          {
+            "invoice_number": "SI-2024-28031",
+            "invoice_date": "2024-12-15",
+            "supplier_name": "Randall, Anthony and Bowen",
+            "customer_name": "Hess-Dodson",
+            "subtotal": "10824.04",
+            "tax": "2164.81",
+            "total": "12988.85",
+            "currency": "EUR",
+            "line_items": []
+          }
+        ],
+        "expect_review": false,
+        "expect_rules": [],
+        "expect_duplicate": false
+      },
+      {
+        "file": "legacy_register.xls",
+        "category": "spreadsheet",
+        "expect": "processed",
+        "notes": "",
+        "outcome": "completed",
+        "error": "",
+        "processing_ms": 740,
+        "pages": 1,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [],
+        "methods": [
+          "column_mapping"
+        ],
+        "invoices": [
+          {
+            "invoice_number": "INV-2024-60922",
+            "invoice_date": "2024-06-24",
+            "supplier_name": "Church Group",
+            "customer_name": "Brown-Caldwell",
+            "subtotal": "26587.2000",
+            "tax": "1994.0400",
+            "total": "28581.2400",
+            "currency": "GBP",
+            "review_status": "auto_approved",
+            "overall_confidence": 0.95,
+            "method": "column_mapping",
+            "line_items": []
+          },
+          {
+            "invoice_number": "INV-2024-52076",
+            "invoice_date": "2024-04-12",
+            "supplier_name": "Edwards-Hale",
+            "customer_name": "Crawford-Welch",
+            "subtotal": "6045.7500",
+            "tax": "1209.1500",
+            "total": "7254.9000",
+            "currency": "GBP",
+            "review_status": "auto_approved",
+            "overall_confidence": 0.95,
+            "method": "column_mapping",
+            "line_items": []
+          },
+          {
+            "invoice_number": "INV-2025-99966",
+            "invoice_date": "2025-01-26",
+            "supplier_name": "Fox-Guzman",
+            "customer_name": "Tucker-Cox",
+            "subtotal": "471.5200",
+            "tax": "35.3600",
+            "total": "506.8800",
+            "currency": "GBP",
+            "review_status": "auto_approved",
+            "overall_confidence": 0.95,
+            "method": "column_mapping",
+            "line_items": []
+          },
+          {
+            "invoice_number": "INV-2024-55183",
+            "invoice_date": "2024-07-13",
+            "supplier_name": "James-Schroeder",
+            "customer_name": "Torres-Fuentes",
+            "subtotal": "10089.3100",
+            "tax": "2017.8600",
+            "total": "12107.1700",
+            "currency": "EUR",
+            "review_status": "auto_approved",
+            "overall_confidence": 0.95,
+            "method": "column_mapping",
+            "line_items": []
+          }
+        ],
+        "truth": [
+          {
+            "invoice_number": "INV-2024-60922",
+            "invoice_date": "2024-06-24",
+            "supplier_name": "Church Group",
+            "customer_name": "Brown-Caldwell",
+            "subtotal": "26587.20",
+            "tax": "1994.04",
+            "total": "28581.24",
+            "currency": "GBP",
+            "line_items": []
+          },
+          {
+            "invoice_number": "INV-2024-52076",
+            "invoice_date": "2024-04-12",
+            "supplier_name": "Edwards-Hale",
+            "customer_name": "Crawford-Welch",
+            "subtotal": "6045.75",
+            "tax": "1209.15",
+            "total": "7254.90",
+            "currency": "GBP",
+            "line_items": []
+          },
+          {
+            "invoice_number": "INV-2025-99966",
+            "invoice_date": "2025-01-26",
+            "supplier_name": "Fox-Guzman",
+            "customer_name": "Tucker-Cox",
+            "subtotal": "471.52",
+            "tax": "35.36",
+            "total": "506.88",
+            "currency": "GBP",
+            "line_items": []
+          },
+          {
+            "invoice_number": "INV-2024-55183",
+            "invoice_date": "2024-07-13",
+            "supplier_name": "James-Schroeder",
+            "customer_name": "Torres-Fuentes",
+            "subtotal": "10089.31",
+            "tax": "2017.86",
+            "total": "12107.17",
+            "currency": "EUR",
+            "line_items": []
+          }
+        ],
+        "expect_review": false,
+        "expect_rules": [],
+        "expect_duplicate": false
+      },
+      {
+        "file": "vendor_lines.csv",
+        "category": "csv",
+        "expect": "processed",
+        "notes": "",
+        "outcome": "completed",
+        "error": "",
+        "processing_ms": 795,
+        "pages": 1,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [],
+        "methods": [
+          "column_mapping"
+        ],
+        "invoices": [
+          {
+            "invoice_number": "SI-2025-28139",
+            "invoice_date": "2025-09-08",
+            "supplier_name": "Adams, Hodges and Briggs",
+            "customer_name": "Roy, Turner and Sanders",
+            "subtotal": "7369.1000",
+            "tax": "368.4600",
+            "total": "7737.5600",
+            "currency": "USD",
+            "review_status": "auto_approved",
+            "overall_confidence": 0.95,
+            "method": "column_mapping",
+            "line_items": [
+              {
+                "id": 126,
+                "position": 1,
+                "description": "Software licence - annual",
+                "quantity": "10.0000",
+                "unit_price": "182.2200",
+                "amount": "1822.2000"
+              },
+              {
+                "id": 127,
+                "position": 2,
+                "description": "Security audit",
+                "quantity": "10.0000",
+                "unit_price": "554.6900",
+                "amount": "5546.9000"
+              }
+            ]
+          },
+          {
+            "invoice_number": "INV-2025-28077",
+            "invoice_date": "2025-06-17",
+            "supplier_name": "Whitaker, Lewis and Robinson",
+            "customer_name": "Ramsey-Johnson",
+            "subtotal": "8324.1300",
+            "tax": "1664.8300",
+            "total": "9988.9600",
+            "currency": "GBP",
+            "review_status": "auto_approved",
+            "overall_confidence": 0.95,
+            "method": "column_mapping",
+            "line_items": [
+              {
+                "id": 128,
+                "position": 1,
+                "description": "Printer toner cartridge",
+                "quantity": "12.0000",
+                "unit_price": "597.0900",
+                "amount": "7165.0800"
+              },
+              {
+                "id": 129,
+                "position": 2,
+                "description": "Copy paper A4 (box)",
+                "quantity": "3.0000",
+                "unit_price": "386.3500",
+                "amount": "1159.0500"
+              }
+            ]
+          },
+          {
+            "invoice_number": "INV-2024-46352",
+            "invoice_date": "2024-05-07",
+            "supplier_name": "Martin-Johnson",
+            "customer_name": "Robertson Group",
+            "subtotal": "7447.2100",
+            "tax": "744.7200",
+            "total": "8191.9300",
+            "currency": "EUR",
+            "review_status": "auto_approved",
+            "overall_confidence": 0.95,
+            "method": "column_mapping",
+            "line_items": [
+              {
+                "id": 130,
+                "position": 1,
+                "description": "Software licence - annual",
+                "quantity": "2.0000",
+                "unit_price": "548.6300",
+                "amount": "1097.2600"
+              },
+              {
+                "id": 131,
+                "position": 2,
+                "description": "Data migration service",
+                "quantity": "5.0000",
+                "unit_price": "758.7500",
+                "amount": "3793.7500"
+              },
+              {
+                "id": 132,
+                "position": 3,
+                "description": "Managed database instance",
+                "quantity": "10.0000",
+                "unit_price": "255.6200",
+                "amount": "2556.2000"
+              }
+            ]
+          }
+        ],
+        "truth": [
+          {
+            "invoice_number": "SI-2025-28139",
+            "invoice_date": "2025-09-08",
+            "supplier_name": "Adams, Hodges and Briggs",
+            "customer_name": "Roy, Turner and Sanders",
+            "subtotal": "7369.10",
+            "tax": "368.46",
+            "total": "7737.56",
+            "currency": "USD",
+            "line_items": [
+              {
+                "description": "Software licence - annual",
+                "quantity": "10.00",
+                "unit_price": "182.22",
+                "amount": "1822.20"
+              },
+              {
+                "description": "Security audit",
+                "quantity": "10.00",
+                "unit_price": "554.69",
+                "amount": "5546.90"
+              }
+            ]
+          },
+          {
+            "invoice_number": "INV-2025-28077",
+            "invoice_date": "2025-06-17",
+            "supplier_name": "Whitaker, Lewis and Robinson",
+            "customer_name": "Ramsey-Johnson",
+            "subtotal": "8324.13",
+            "tax": "1664.83",
+            "total": "9988.96",
+            "currency": "GBP",
+            "line_items": [
+              {
+                "description": "Printer toner cartridge",
+                "quantity": "12.00",
+                "unit_price": "597.09",
+                "amount": "7165.08"
+              },
+              {
+                "description": "Copy paper A4 (box)",
+                "quantity": "3.00",
+                "unit_price": "386.35",
+                "amount": "1159.05"
+              }
+            ]
+          },
+          {
+            "invoice_number": "INV-2024-46352",
+            "invoice_date": "2024-05-07",
+            "supplier_name": "Martin-Johnson",
+            "customer_name": "Robertson Group",
+            "subtotal": "7447.21",
+            "tax": "744.72",
+            "total": "8191.93",
+            "currency": "EUR",
+            "line_items": [
+              {
+                "description": "Software licence - annual",
+                "quantity": "2.00",
+                "unit_price": "548.63",
+                "amount": "1097.26"
+              },
+              {
+                "description": "Data migration service",
+                "quantity": "5.00",
+                "unit_price": "758.75",
+                "amount": "3793.75"
+              },
+              {
+                "description": "Managed database instance",
+                "quantity": "10.00",
+                "unit_price": "255.62",
+                "amount": "2556.20"
+              }
+            ]
+          }
+        ],
+        "expect_review": false,
+        "expect_rules": [],
+        "expect_duplicate": false
+      },
+      {
+        "file": "register_semicolon.csv",
+        "category": "csv",
+        "expect": "processed",
+        "notes": "semicolon delimiter, UTF-8 BOM",
+        "outcome": "completed",
+        "error": "",
+        "processing_ms": 867,
+        "pages": 1,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [],
+        "methods": [
+          "column_mapping"
+        ],
+        "invoices": [
+          {
+            "invoice_number": "INV-2024-20556",
+            "invoice_date": "2024-05-25",
+            "supplier_name": "Robinson-Moore",
+            "customer_name": "Green-Vaughn",
+            "subtotal": "23728.8200",
+            "tax": "1779.6600",
+            "total": "25508.4800",
+            "currency": "GBP",
+            "review_status": "auto_approved",
+            "overall_confidence": 0.95,
+            "method": "column_mapping",
+            "line_items": []
+          },
+          {
+            "invoice_number": "SI-2025-22223",
+            "invoice_date": "2025-03-01",
+            "supplier_name": "Mcdonald and Sons",
+            "customer_name": "Santiago, Rhodes and Meyer",
+            "subtotal": "4423.8600",
+            "tax": "331.7900",
+            "total": "4755.6500",
+            "currency": "EUR",
+            "review_status": "auto_approved",
+            "overall_confidence": 0.95,
+            "method": "column_mapping",
+            "line_items": []
+          },
+          {
+            "invoice_number": "INV-2024-66140",
+            "invoice_date": "2024-06-23",
+            "supplier_name": "Johnson-Hall",
+            "customer_name": "Lopez PLC",
+            "subtotal": "5390.9700",
+            "tax": "269.5500",
+            "total": "5660.5200",
+            "currency": "EUR",
+            "review_status": "auto_approved",
+            "overall_confidence": 0.95,
+            "method": "column_mapping",
+            "line_items": []
+          },
+          {
+            "invoice_number": "IN-2024-70539",
+            "invoice_date": "2024-12-10",
+            "supplier_name": "Briggs-Washington",
+            "customer_name": "Rodriguez-Kemp",
+            "subtotal": "586.5200",
+            "tax": "58.6500",
+            "total": "645.1700",
+            "currency": "EUR",
+            "review_status": "auto_approved",
+            "overall_confidence": 0.95,
+            "method": "column_mapping",
+            "line_items": []
+          }
+        ],
+        "truth": [
+          {
+            "invoice_number": "INV-2024-20556",
+            "invoice_date": "2024-05-25",
+            "supplier_name": "Robinson-Moore",
+            "customer_name": "Green-Vaughn",
+            "subtotal": "23728.82",
+            "tax": "1779.66",
+            "total": "25508.48",
+            "currency": "GBP",
+            "line_items": []
+          },
+          {
+            "invoice_number": "SI-2025-22223",
+            "invoice_date": "2025-03-01",
+            "supplier_name": "Mcdonald and Sons",
+            "customer_name": "Santiago, Rhodes and Meyer",
+            "subtotal": "4423.86",
+            "tax": "331.79",
+            "total": "4755.65",
+            "currency": "EUR",
+            "line_items": []
+          },
+          {
+            "invoice_number": "INV-2024-66140",
+            "invoice_date": "2024-06-23",
+            "supplier_name": "Johnson-Hall",
+            "customer_name": "Lopez PLC",
+            "subtotal": "5390.97",
+            "tax": "269.55",
+            "total": "5660.52",
+            "currency": "EUR",
+            "line_items": []
+          },
+          {
+            "invoice_number": "IN-2024-70539",
+            "invoice_date": "2024-12-10",
+            "supplier_name": "Briggs-Washington",
+            "customer_name": "Rodriguez-Kemp",
+            "subtotal": "586.52",
+            "tax": "58.65",
+            "total": "645.17",
+            "currency": "EUR",
+            "line_items": []
+          }
+        ],
+        "expect_review": false,
+        "expect_rules": [],
+        "expect_duplicate": false
+      },
+      {
+        "file": "bad_total.pdf",
+        "category": "validation",
+        "expect": "processed",
+        "notes": "total is 50.00 too high",
+        "outcome": "needs_review",
+        "error": "",
+        "processing_ms": 582,
+        "pages": 1,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [
+          "low_confidence",
+          "total_mismatch"
+        ],
+        "methods": [
+          "rules"
+        ],
+        "invoices": [
+          {
+            "invoice_number": "INV-2024-72542",
+            "invoice_date": "2024-12-07",
+            "supplier_name": "Pope, Turner and Bowers",
+            "customer_name": "Beard-Hale",
+            "subtotal": "12308.8800",
+            "tax": "1230.8900",
+            "total": "13589.7700",
+            "currency": "USD",
+            "review_status": "needs_review",
+            "overall_confidence": 0.5,
+            "method": "rules",
+            "line_items": [
+              {
+                "id": 133,
+                "position": 1,
+                "description": "Software licence - annual",
+                "quantity": "12.0000",
+                "unit_price": "770.6500",
+                "amount": "9247.8000"
+              },
+              {
+                "id": 134,
+                "position": 2,
+                "description": "USB-C docking station",
+                "quantity": "2.0000",
+                "unit_price": "122.1700",
+                "amount": "244.3400"
+              },
+              {
+                "id": 135,
+                "position": 3,
+                "description": "Technical support plan",
+                "quantity": "3.0000",
+                "unit_price": "435.1900",
+                "amount": "1305.5700"
+              },
+              {
+                "id": 136,
+                "position": 4,
+                "description": "Network switch 24-port",
+                "quantity": "1.0000",
+                "unit_price": "540.0500",
+                "amount": "540.0500"
+              },
+              {
+                "id": 137,
+                "position": 5,
+                "description": "Printer toner cartridge",
+                "quantity": "2.0000",
+                "unit_price": "485.5600",
+                "amount": "971.1200"
+              }
+            ]
+          }
+        ],
+        "truth": [
+          {
+            "invoice_number": "INV-2024-72542",
+            "invoice_date": "2024-12-07",
+            "supplier_name": "Pope, Turner and Bowers",
+            "customer_name": "Beard-Hale",
+            "subtotal": "12308.88",
+            "tax": "1230.89",
+            "total": "13589.77",
+            "currency": "USD",
+            "line_items": [
+              {
+                "description": "Software licence - annual",
+                "quantity": "12.00",
+                "unit_price": "770.65",
+                "amount": "9247.80"
+              },
+              {
+                "description": "USB-C docking station",
+                "quantity": "2.00",
+                "unit_price": "122.17",
+                "amount": "244.34"
+              },
+              {
+                "description": "Technical support plan",
+                "quantity": "3.00",
+                "unit_price": "435.19",
+                "amount": "1305.57"
+              },
+              {
+                "description": "Network switch 24-port",
+                "quantity": "1.00",
+                "unit_price": "540.05",
+                "amount": "540.05"
+              },
+              {
+                "description": "Printer toner cartridge",
+                "quantity": "2.00",
+                "unit_price": "485.56",
+                "amount": "971.12"
+              }
+            ]
+          }
+        ],
+        "expect_review": true,
+        "expect_rules": [
+          "total_mismatch"
+        ],
+        "expect_duplicate": false
+      },
+      {
+        "file": "bad_line_math.pdf",
+        "category": "validation",
+        "expect": "processed",
+        "notes": "first line amount != qty x price",
+        "outcome": "needs_review",
+        "error": "",
+        "processing_ms": 605,
+        "pages": 1,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [
+          "line_item_math",
+          "line_items_mismatch",
+          "low_confidence"
+        ],
+        "methods": [
+          "rules"
+        ],
+        "invoices": [
+          {
+            "invoice_number": "BILL-2024-41564",
+            "invoice_date": "2024-01-11",
+            "supplier_name": "Bryant, Ford and Smith",
+            "customer_name": "Howell, Johnson and Graham",
+            "subtotal": "5359.1700",
+            "tax": "1071.8300",
+            "total": "6431.0000",
+            "currency": "EUR",
+            "review_status": "needs_review",
+            "overall_confidence": 0.5,
+            "method": "rules",
+            "line_items": [
+              {
+                "id": 138,
+                "position": 1,
+                "description": "Training workshop",
+                "quantity": "3.0000",
+                "unit_price": "892.1500",
+                "amount": "2686.4500"
+              },
+              {
+                "id": 139,
+                "position": 2,
+                "description": "Copy paper A4 (box)",
+                "quantity": "3.0000",
+                "unit_price": "803.0400",
+                "amount": "2409.1200"
+              },
+              {
+                "id": 140,
+                "position": 3,
+                "description": "Office chairs",
+                "quantity": "5.0000",
+                "unit_price": "54.7200",
+                "amount": "273.6000"
+              }
+            ]
+          }
+        ],
+        "truth": [
+          {
+            "invoice_number": "BILL-2024-41564",
+            "invoice_date": "2024-01-11",
+            "supplier_name": "Bryant, Ford and Smith",
+            "customer_name": "Howell, Johnson and Graham",
+            "subtotal": "5359.17",
+            "tax": "1071.83",
+            "total": "6431.00",
+            "currency": "EUR",
+            "line_items": [
+              {
+                "description": "Training workshop",
+                "quantity": "3.00",
+                "unit_price": "892.15",
+                "amount": "2686.45"
+              },
+              {
+                "description": "Copy paper A4 (box)",
+                "quantity": "3.00",
+                "unit_price": "803.04",
+                "amount": "2409.12"
+              },
+              {
+                "description": "Office chairs",
+                "quantity": "5.00",
+                "unit_price": "54.72",
+                "amount": "273.60"
+              }
+            ]
+          }
+        ],
+        "expect_review": true,
+        "expect_rules": [
+          "line_item_math"
+        ],
+        "expect_duplicate": false
+      },
+      {
+        "file": "missing_fields.pdf",
+        "category": "validation",
+        "expect": "processed",
+        "notes": "no invoice number or date printed",
+        "outcome": "needs_review",
+        "error": "",
+        "processing_ms": 614,
+        "pages": 1,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [
+          "low_confidence",
+          "missing_field"
+        ],
+        "methods": [
+          "rules"
+        ],
+        "invoices": [
+          {
+            "invoice_number": null,
+            "invoice_date": null,
+            "supplier_name": "Owens-Rodriguez",
+            "customer_name": "Gordon, Rivera and Orozco",
+            "subtotal": "4161.7000",
+            "tax": "416.1700",
+            "total": "4577.8700",
+            "currency": "USD",
+            "review_status": "needs_review",
+            "overall_confidence": 0.375,
+            "method": "rules",
+            "line_items": [
+              {
+                "id": 141,
+                "position": 1,
+                "description": "SSL certificate",
+                "quantity": "10.0000",
+                "unit_price": "416.1700",
+                "amount": "4161.7000"
+              }
+            ]
+          }
+        ],
+        "truth": [
+          {
+            "invoice_number": null,
+            "invoice_date": null,
+            "supplier_name": "Owens-Rodriguez",
+            "customer_name": "Gordon, Rivera and Orozco",
+            "subtotal": "4161.70",
+            "tax": "416.17",
+            "total": "4577.87",
+            "currency": "USD",
+            "line_items": [
+              {
+                "description": "SSL certificate",
+                "quantity": "10.00",
+                "unit_price": "416.17",
+                "amount": "4161.70"
+              }
+            ]
+          }
+        ],
+        "expect_review": true,
+        "expect_rules": [
+          "missing_field"
+        ],
+        "expect_duplicate": false
+      },
+      {
+        "file": "digital_01_copy.pdf",
+        "category": "duplicate",
+        "expect": "processed",
+        "notes": "",
+        "outcome": "needs_review",
+        "error": "",
+        "processing_ms": 582,
+        "pages": 1,
+        "ocr_pages": 0,
+        "duplicate_of": "ee13cab0-5026-49c5-8260-2bb2477f4c65",
+        "rules": [
+          "duplicate_file",
+          "low_confidence"
+        ],
+        "methods": [
+          "rules"
+        ],
+        "invoices": [
+          {
+            "invoice_number": "BILL-2024-9125",
+            "invoice_date": "2024-08-23",
+            "supplier_name": "Vasquez-Galloway",
+            "customer_name": "Good Inc",
+            "subtotal": "20669.6500",
+            "tax": "4133.9300",
+            "total": "24803.5800",
+            "currency": "EUR",
+            "review_status": "needs_review",
+            "overall_confidence": 0.5,
+            "method": "rules",
+            "line_items": [
+              {
+                "id": 142,
+                "position": 1,
+                "description": "Cloud hosting (monthly)",
+                "quantity": "5.0000",
+                "unit_price": "758.2600",
+                "amount": "3791.3000"
+              },
+              {
+                "id": 143,
+                "position": 2,
+                "description": "USB-C docking station",
+                "quantity": "12.0000",
+                "unit_price": "772.7000",
+                "amount": "9272.4000"
+              },
+              {
+                "id": 144,
+                "position": 3,
+                "description": "SSL certificate",
+                "quantity": "10.0000",
+                "unit_price": "686.0900",
+                "amount": "6860.9000"
+              },
+              {
+                "id": 145,
+                "position": 4,
+                "description": "Technical support plan",
+                "quantity": "5.0000",
+                "unit_price": "149.0100",
+                "amount": "745.0500"
+              }
+            ]
+          }
+        ],
+        "truth": [
+          {
+            "invoice_number": "BILL-2024-9125",
+            "invoice_date": "2024-08-23",
+            "supplier_name": "Vasquez-Galloway",
+            "customer_name": "Good Inc",
+            "subtotal": "20669.65",
+            "tax": "4133.93",
+            "total": "24803.58",
+            "currency": "EUR",
+            "line_items": [
+              {
+                "description": "Cloud hosting (monthly)",
+                "quantity": "5.00",
+                "unit_price": "758.26",
+                "amount": "3791.30"
+              },
+              {
+                "description": "USB-C docking station",
+                "quantity": "12.00",
+                "unit_price": "772.70",
+                "amount": "9272.40"
+              },
+              {
+                "description": "SSL certificate",
+                "quantity": "10.00",
+                "unit_price": "686.09",
+                "amount": "6860.90"
+              },
+              {
+                "description": "Technical support plan",
+                "quantity": "5.00",
+                "unit_price": "149.01",
+                "amount": "745.05"
+              }
+            ]
+          }
+        ],
+        "expect_review": true,
+        "expect_rules": [
+          "duplicate_file"
+        ],
+        "expect_duplicate": true
+      },
+      {
+        "file": "truncated.pdf",
+        "category": "corrupted",
+        "expect": "rejected_or_failed",
+        "notes": "cut mid-stream",
+        "outcome": "failed",
+        "error": "The PDF is damaged or not a valid PDF file.",
+        "processing_ms": null,
+        "pages": 0,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [],
+        "methods": [],
+        "invoices": [],
+        "truth": [],
+        "expect_review": false,
+        "expect_rules": [],
+        "expect_duplicate": false
+      },
+      {
+        "file": "random_bytes.pdf",
+        "category": "corrupted",
+        "expect": "rejected_or_failed",
+        "notes": "",
+        "outcome": "rejected",
+        "reason": "The file content does not match a valid PDF file."
+      },
+      {
+        "file": "empty.csv",
+        "category": "corrupted",
+        "expect": "rejected_or_failed",
+        "notes": "",
+        "outcome": "rejected",
+        "reason": "The file is empty."
+      },
+      {
+        "file": "broken.xlsx",
+        "category": "corrupted",
+        "expect": "rejected_or_failed",
+        "notes": "truncated zip",
+        "outcome": "rejected",
+        "reason": "The spreadsheet archive is damaged and cannot be opened."
+      },
+      {
+        "file": "blank_page.pdf",
+        "category": "corrupted",
+        "expect": "rejected_or_failed",
+        "notes": "no content",
+        "outcome": "failed",
+        "error": "OCR engine (tesseract) is not installed on the worker; scanned pages cannot be read.",
+        "processing_ms": null,
+        "pages": 0,
+        "ocr_pages": 0,
+        "duplicate_of": null,
+        "rules": [],
+        "methods": [],
+        "invoices": [],
+        "truth": [],
+        "expect_review": false,
+        "expect_rules": [],
+        "expect_duplicate": false
+      }
+    ]
+  }
+}
