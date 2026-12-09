@@ -160,6 +160,10 @@ GEMINI_API_KEY = env("GEMINI_API_KEY", default="")
 GEMINI_EMBEDDING_MODEL = env("GEMINI_EMBEDDING_MODEL", default="gemini-embedding-001")
 EMBEDDING_DIMENSIONS = env.int("EMBEDDING_DIMENSIONS", default=768)
 
+# --- Validation ------------------------------------------------------------
+VALIDATION_ABS_TOLERANCE = env.float("VALIDATION_ABS_TOLERANCE", default=0.01)
+VALIDATION_REL_TOLERANCE = env.float("VALIDATION_REL_TOLERANCE", default=0.0005)
+
 # --- OCR -------------------------------------------------------------------
 TESSERACT_CMD = env("TESSERACT_CMD", default="tesseract")
 OCR_DPI = env.int("OCR_DPI", default=300)
