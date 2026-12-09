@@ -79,7 +79,7 @@ def embed_invoices(invoices) -> int:
     vectors = embed_texts([invoice_embedding_text(i) for i in invoices])
     from extractionio.models import Invoice
 
-    for invoice, vector in zip(invoices, vectors):
+    for invoice, vector in zip(invoices, vectors, strict=True):
         invoice.embedding = vector
     Invoice.objects.bulk_update(invoices, ["embedding"])
     return len(invoices)

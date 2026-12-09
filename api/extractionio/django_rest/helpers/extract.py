@@ -58,7 +58,7 @@ def _run_llm(windows, document_name: str, run: ExtractionRun) -> list[ExtractedR
 
     workers = max(1, min(settings.LLM_CONCURRENCY, len(windows)))
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        for window, outcome in zip(windows, pool.map(call, windows)):
+        for window, outcome in zip(windows, pool.map(call, windows), strict=True):
             span = f"pages {window[0][0]}-{window[-1][0]}"
             if isinstance(outcome, ExtractionError):
                 failures.append(outcome)

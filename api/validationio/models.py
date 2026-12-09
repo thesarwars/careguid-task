@@ -50,6 +50,9 @@ class CrossVerification(models.Model):
     class Meta:
         ordering = ["-created_at"]
 
+    def __str__(self) -> str:
+        return f"Cross-verification #{self.pk} ({self.status})"
+
 
 class CrossVerificationItem(models.Model):
     verification = models.ForeignKey(CrossVerification, on_delete=models.CASCADE, related_name="items")
@@ -61,3 +64,6 @@ class CrossVerificationItem(models.Model):
 
     class Meta:
         ordering = ["verification", "invoice_number"]
+
+    def __str__(self) -> str:
+        return f"{self.invoice_number or '?'}: {self.outcome}"

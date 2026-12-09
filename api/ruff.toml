@@ -4,7 +4,9 @@ extend-exclude = [".venv", "**/migrations/*"]
 
 [lint]
 select = ["E", "F", "I", "B", "UP", "DJ"]
-ignore = ["E501"]
+# DJ001: invoice fields are nullable on purpose. NULL means "not found in the document", which is
+# different from an empty string, and extraction must never invent a value.
+ignore = ["E501", "DJ001"]
 
 [lint.per-file-ignores]
 "master/settings/*.py" = ["F403", "F405"]
