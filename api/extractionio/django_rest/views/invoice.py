@@ -43,7 +43,7 @@ class InvoiceViewSet(mixins.ListModelMixin, mixins.RetrieveModelMixin, viewsets.
 
     queryset = Invoice.objects.none()
     filterset_class = InvoiceFilter
-    ordering_fields = ["invoice_date", "total", "created_at", "overall_confidence", "supplier_name"]
+    ordering_fields = ["invoice_date", "total", "created_at", "overall_confidence", "supplier_name", "sequence"]
     ordering = ["-created_at", "sequence"]
 
     def get_queryset(self):
