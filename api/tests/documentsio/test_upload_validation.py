@@ -1,11 +1,10 @@
+import pandas as pd
 import pytest
 
 from documentsio.choices import FileType
 from documentsio.django_rest.helpers.errors import CorruptedFileError, UnsupportedFileError
 from documentsio.django_rest.helpers.upload_validation import OLE2_MAGIC, detect_bytes
 from tests.conftest import make_pdf, make_png, make_xlsx
-
-import pandas as pd
 
 
 def test_detects_pdf():
