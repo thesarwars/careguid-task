@@ -29,7 +29,9 @@ THIRD_PARTY_APPS = [
     "corsheaders",
     "drf_spectacular",
 ]
-LOCAL_APPS: list[str] = []
+LOCAL_APPS = [
+    "accountsio",
+]
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
 MIDDLEWARE = [

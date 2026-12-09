@@ -11,7 +11,7 @@ def health(_request):
 
 
 api_v1 = [
-    # app routes are registered here as each *io app is added
+    path("auth/", include("accountsio.django_rest.urls")),
 ]
 
 urlpatterns = [
