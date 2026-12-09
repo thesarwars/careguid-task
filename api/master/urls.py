@@ -12,6 +12,7 @@ def health(_request):
 
 api_v1 = [
     path("auth/", include("accountsio.django_rest.urls")),
+    path("", include("documentsio.django_rest.urls")),
 ]
 
 urlpatterns = [

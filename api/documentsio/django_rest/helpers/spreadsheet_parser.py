@@ -52,7 +52,7 @@ def _clean_frame(frame: pd.DataFrame) -> pd.DataFrame:
 
 def _header_row_index(frame: pd.DataFrame) -> int | None:
     best, best_score = None, 1
-    for idx in range(min(HEADER_SCAN_ROWS, len(frame) - 1)):
+    for idx in range(min(HEADER_SCAN_ROWS, len(frame))):
         row = frame.iloc[idx]
         texts = [v for v in row if isinstance(v, str)]
         non_null = [v for v in row if v is not None]
