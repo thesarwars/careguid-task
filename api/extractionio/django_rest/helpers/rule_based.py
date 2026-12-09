@@ -15,7 +15,7 @@ AMOUNT = r"([-(]?[$€£¥₹৳]?\s?[\d.,]+\)?)"
 PATTERNS = {
     # label optional ("Invoice No: X" or "INVOICE INV-0001"); the value must contain a digit
     "invoice_number": re.compile(r"invoice\s*(?:no\.?|number|num\.?|#|id)?\s*[:#]?\s*([A-Z]*[\-/]?\d[\w\-/]{0,40})", re.I),
-    "invoice_date": re.compile(r"(?:invoice\s+)?date(?:\s+of\s+issue)?\s*[:\-]?\s*([0-9A-Za-z][0-9A-Za-z ,./\-]{5,20}\d)", re.I),
+    "invoice_date": re.compile(r"(?:(?:invoice\s+)?date(?:\s+of\s+issue)?|issued(?:\s+on)?)\s*[:\-]?\s*([0-9A-Za-z][0-9A-Za-z ,./\-]{5,20}\d)", re.I),
     "customer_name": re.compile(r"(?:bill(?:ed)?\s+to|sold\s+to|customer|^\s*to)\s*[:\-]\s*(.+)", re.I | re.M),
     "supplier_name": re.compile(r"(?:from|supplier|vendor|seller)\s*[:\-]\s*(.+)", re.I),
     "subtotal": re.compile(r"sub\s*-?\s*total\s*[:\-]?\s*" + AMOUNT, re.I),
@@ -46,7 +46,7 @@ def extract_line_items(text: str) -> list[ExtractedLineItem]:
 
 def _first_line_supplier(text: str) -> str | None:
     for line in text.splitlines()[:5]:
-        line = line.strip()
+        line = line.split("|")[0].strip()  # "Acme Ltd | Invoice INV-1" letterheads
         if len(line) > 2 and not re.search(r"invoice|receipt|page|date|\d{3,}", line, re.I):
             return line[:255]
     return None
