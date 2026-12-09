@@ -9,7 +9,7 @@ import re
 from .normalize import normalize_currency, parse_amount, parse_date
 from .schema import ExtractedInvoice, ExtractionResponse, FieldConfidence
 
-RULE_CONFIDENCE = 0.6
+RULE_CONFIDENCE = 0.5  # below the 0.6 review threshold on purpose
 AMOUNT = r"([-(]?[$€£¥₹৳]?\s?[\d.,]+\)?)"
 
 PATTERNS = {
