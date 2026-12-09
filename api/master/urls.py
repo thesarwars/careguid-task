@@ -19,6 +19,8 @@ api_v1 = [
 ]
 
 urlpatterns = [
+    # The API has no HTML home page, so the root shows the interactive Swagger docs.
+    path("", SpectacularSwaggerView.as_view(url_name="schema"), name="home"),
     path("admin/", admin.site.urls),
     path("health/", health, name="health"),
     path("api/v1/", include(api_v1)),
