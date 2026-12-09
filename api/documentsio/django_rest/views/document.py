@@ -42,6 +42,7 @@ class DocumentViewSet(
     filterset_class = DocumentFilter
     parser_classes = [JSONParser, MultiPartParser, FormParser]
     ordering_fields = ["created_at", "original_name", "status", "page_count"]
+    ordering = ["-created_at"]
 
     queryset = Document.objects.none()  # for schema generation; real queryset is per-user
 
