@@ -126,6 +126,11 @@ SPECTACULAR_SETTINGS = {
     "DESCRIPTION": "Upload, process, extract, validate and search business documents.",
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
+    "ENUM_NAME_OVERRIDES": {
+        "DocumentStatusEnum": "documentsio.choices.DocumentStatus",
+        "CrossVerificationStatusEnum": "validationio.choices.CrossVerificationStatus",
+        "SeverityEnum": "validationio.choices.IssueSeverity",
+    },
 }
 
 # --- CORS ------------------------------------------------------------------
