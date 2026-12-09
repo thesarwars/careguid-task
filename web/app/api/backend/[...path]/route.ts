@@ -8,7 +8,8 @@ import { getSessionToken } from "@/lib/session";
  * session token from the httpOnly cookie. Bodies are streamed both ways, so large uploads and
  * downloads never sit in memory here.
  */
-const FORWARD_REQUEST_HEADERS = ["content-type", "accept", "accept-language"];
+// content-length matters: WSGI servers (Django runserver, gunicorn) do not read chunked request bodies.
+const FORWARD_REQUEST_HEADERS = ["content-type", "content-length", "accept", "accept-language"];
 const FORWARD_RESPONSE_HEADERS = ["content-type", "content-disposition", "content-length", "retry-after"];
 const SAFE_SEGMENT = /^[\w\-.]+$/;
 
