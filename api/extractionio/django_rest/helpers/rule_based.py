@@ -13,7 +13,8 @@ RULE_CONFIDENCE = 0.5  # below the 0.6 review threshold on purpose
 AMOUNT = r"([-(]?[$€£¥₹৳]?\s?[\d.,]+\)?)"
 
 PATTERNS = {
-    "invoice_number": re.compile(r"invoice\s*(?:no\.?|number|num\.?|#|id)\s*[:#]?\s*([A-Z0-9][\w\-/]{1,40})", re.I),
+    # label optional ("Invoice No: X" or "INVOICE INV-0001"); the value must contain a digit
+    "invoice_number": re.compile(r"invoice\s*(?:no\.?|number|num\.?|#|id)?\s*[:#]?\s*([A-Z]*[\-/]?\d[\w\-/]{0,40})", re.I),
     "invoice_date": re.compile(r"(?:invoice\s+)?date(?:\s+of\s+issue)?\s*[:\-]?\s*([0-9A-Za-z][0-9A-Za-z ,./\-]{5,20}\d)", re.I),
     "customer_name": re.compile(r"(?:bill(?:ed)?\s+to|sold\s+to|customer)\s*[:\-]?\s*(.+)", re.I),
     "supplier_name": re.compile(r"(?:from|supplier|vendor|seller)\s*[:\-]\s*(.+)", re.I),

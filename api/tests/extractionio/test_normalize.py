@@ -41,3 +41,16 @@ def test_parse_date_invalid():
 @pytest.mark.parametrize("raw,expected", [("usd", "USD"), ("€", "EUR"), ("US$", "USD"), ("XYZ", None), ("", None)])
 def test_currency(raw, expected):
     assert normalize_currency(raw) == expected
+
+
+@pytest.mark.parametrize("text,number", [
+    ("Invoice Number: INV-2024-001", "INV-2024-001"),
+    ("INVOICE INV-0007  Supplier: Acme", "INV-0007"),
+    ("Invoice #: 55012", "55012"),
+    ("Tax Invoice No. A/123", "A/123"),
+    ("Invoice Date: 2024-03-15\nInvoice No: X9", "X9"),
+])
+def test_rule_based_invoice_number(text, number):
+    from extractionio.django_rest.helpers.rule_based import extract_with_rules
+
+    assert extract_with_rules([(1, text + "\nTotal: 10.00")]).invoices[0].invoice_number == number
