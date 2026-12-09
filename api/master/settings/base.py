@@ -136,6 +136,8 @@ SPECTACULAR_SETTINGS = {
 
 # --- CORS ------------------------------------------------------------------
 CORS_ALLOWED_ORIGINS = env.list("CORS_ALLOWED_ORIGINS", default=["http://localhost:3000"])
+# HTTPS origins allowed to POST forms (Django admin) behind a reverse proxy
+CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])
 
 # --- Uploads ---------------------------------------------------------------
 UPLOAD_MAX_FILE_MB = env.int("UPLOAD_MAX_FILE_MB", default=200)
