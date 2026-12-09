@@ -1,0 +1,29 @@
+# Core
+Django>=5.2,<5.3
+djangorestframework>=3.16,<3.17
+django-cors-headers>=4.6
+django-filter>=25.1
+drf-spectacular>=0.28
+django-environ>=0.12
+psycopg[binary]>=3.2
+pgvector>=0.4
+
+# Background processing
+celery[redis]>=5.5
+redis>=5.2
+
+# Document processing
+PyMuPDF>=1.26
+pytesseract>=0.3.13
+opencv-python-headless>=4.11
+Pillow>=11.2
+pandas>=2.2
+openpyxl>=3.1
+xlrd>=2.0
+filetype>=1.2
+charset-normalizer>=3.4
+
+# AI
+anthropic>=0.70
+google-genai>=1.20
+pydantic>=2.11
