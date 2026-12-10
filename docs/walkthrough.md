@@ -27,14 +27,20 @@ through parsing is marked **Failed** without affecting the other files.
 
 ## Task 2: AI Information Extraction
 
-<!-- add: snapshots/document-detail.png (extracted fields next to the source page) -->
-The eight header fields and the line items are extracted to JSON with a confidence score per
-field. A value that isn't printed in the document shows "not found" and is never guessed.
+![Extracted fields next to the OCR source](snapshots/docs-review-view.png)
+Claude extracts the eight header fields and the line items, each with a confidence score, and the
+source page (here OCR text at 87% confidence) sits beside them. On this deliberately scrambled
+photo the customer and amounts are left as **not found** rather than guessed, the model explains
+why in the notes, and the invoice goes to review.
 
 ## Task 3: Data Validation
 
 <!-- add: snapshots/validation-issues.png (bad_total.pdf with the total-mismatch issue) -->
-<!-- add: snapshots/review-queue.png -->
+
+![Review queue](snapshots/review-queue.png)
+Invoices with errors, warnings or low-confidence fields wait in the review queue, lowest
+confidence first, with the issue count. A reviewer can open each one or approve it directly.
+
 Rules flag missing fields, bad numbers, totals that don't add up (subtotal + tax ≠ total, line
 items ≠ subtotal, qty × price ≠ amount) and duplicate invoices or files. Flagged invoices go to
 the review queue.
@@ -47,14 +53,21 @@ jobs. OCR and AI work runs in Celery workers, and the interactive docs open at t
 
 ## Task 5: Database and Search
 
-<!-- add: snapshots/search.png (hybrid search with highlighted snippets) -->
+![Hybrid search](snapshots/search.png)
+Search runs in hybrid, keyword or semantic mode across every processed invoice, and results show
+supplier, customer, date, total, review status and score.
+
 Keyword search uses Postgres full-text search; semantic search uses pgvector with Gemini
 embeddings. Hybrid mode combines both, and the same filters apply in every mode.
 
 ## Task 6: Frontend
 
 <!-- add: snapshots/correction.png (Correct → Save & re-validate, correction history) -->
-<!-- add: snapshots/cross-verify.png -->
+![Cross-verification](snapshots/cross-verify.png)
+Cross-verification matches invoices by number between two documents. Here an Excel export is
+compared with an unrelated PDF, so every invoice is reported as only in source or only in target,
+and the comparison is saved in the history.
+
 In the Next.js app you can upload, track progress, inspect results next to the source page, fix
 validation errors, correct values (with an audit trail), search, and cross-verify documents
 (PDF↔PDF and PDF↔Excel).
